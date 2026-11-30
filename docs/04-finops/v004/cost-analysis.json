@@ -1,0 +1,303 @@
+{
+  "region": "us-east-1",
+  "currency": "USD",
+  "rates_quoted_on": "2026-11-27",
+  "lines": [
+    {
+      "resource_id": "assets",
+      "service": "Amazon S3",
+      "dimension": "s3-standard-storage",
+      "quantity": "5",
+      "unit": "GB-month",
+      "meter": "s3-standard-storage",
+      "sku": "WP9ANXZGBYYSGJEA",
+      "monthly_usd": "0.12"
+    },
+    {
+      "resource_id": "assets",
+      "service": "Amazon S3",
+      "dimension": "s3-write",
+      "quantity": "50000",
+      "unit": "requests/month",
+      "meter": "s3-write",
+      "sku": "E9YHNFENF4XQBZR6",
+      "monthly_usd": "0.25"
+    },
+    {
+      "resource_id": "assets",
+      "service": "Amazon S3",
+      "dimension": "s3-read",
+      "quantity": "50000",
+      "unit": "requests/month",
+      "meter": "s3-read",
+      "sku": "ZWQ6Q48CRJXX4FXE",
+      "monthly_usd": "0.02"
+    },
+    {
+      "resource_id": "assets",
+      "service": "Amazon S3",
+      "dimension": "s3-egress",
+      "quantity": "5",
+      "unit": "GB/month",
+      "meter": "internet-egress",
+      "sku": "HQEH3ZWJVT46JHRG",
+      "monthly_usd": "0.45"
+    },
+    {
+      "resource_id": "identity",
+      "service": "Amazon Cognito",
+      "dimension": "cognito-mau",
+      "quantity": "1000",
+      "unit": "MAU/month",
+      "meter": "",
+      "sku": "",
+      "monthly_usd": null
+    },
+    {
+      "resource_id": "identity",
+      "service": "Amazon Cognito",
+      "dimension": "cognito-verification-email",
+      "quantity": "1000",
+      "unit": "messages/month",
+      "meter": "",
+      "sku": "",
+      "monthly_usd": null
+    },
+    {
+      "resource_id": "runner-api",
+      "service": "Amazon API Gateway",
+      "dimension": "http-api-requests",
+      "quantity": "50000",
+      "unit": "requests/month",
+      "meter": "http-api-requests",
+      "sku": "FC2TWT2UEPTBKVBX",
+      "monthly_usd": "0.05"
+    },
+    {
+      "resource_id": "runner-api",
+      "service": "Amazon API Gateway",
+      "dimension": "internet-egress",
+      "quantity": "5",
+      "unit": "GB/month",
+      "meter": "internet-egress",
+      "sku": "HQEH3ZWJVT46JHRG",
+      "monthly_usd": "0.45"
+    },
+    {
+      "resource_id": "api-compute",
+      "service": "AWS Lambda",
+      "dimension": "lambda-requests",
+      "quantity": "50000",
+      "unit": "requests/month",
+      "meter": "lambda-requests",
+      "sku": "GU2ZS9HVP6QTQ7KE",
+      "monthly_usd": "0.01"
+    },
+    {
+      "resource_id": "api-compute",
+      "service": "AWS Lambda",
+      "dimension": "lambda-x86-compute",
+      "quantity": "5000000",
+      "unit": "milliseconds/month",
+      "meter": "lambda-x86-gb-seconds",
+      "sku": "TG3M4CAGBA3NYQBH",
+      "monthly_usd": "0.04"
+    },
+    {
+      "resource_id": "integration-workers",
+      "service": "AWS Lambda",
+      "dimension": "lambda-requests",
+      "quantity": "50000",
+      "unit": "requests/month",
+      "meter": "lambda-requests",
+      "sku": "GU2ZS9HVP6QTQ7KE",
+      "monthly_usd": "0.01"
+    },
+    {
+      "resource_id": "integration-workers",
+      "service": "AWS Lambda",
+      "dimension": "lambda-x86-compute",
+      "quantity": "5000000",
+      "unit": "milliseconds/month",
+      "meter": "lambda-x86-gb-seconds",
+      "sku": "TG3M4CAGBA3NYQBH",
+      "monthly_usd": "0.04"
+    },
+    {
+      "resource_id": "queues",
+      "service": "Amazon SQS",
+      "dimension": "sqs-standard-requests",
+      "quantity": "50000",
+      "unit": "requests/month",
+      "meter": "sqs-standard-requests",
+      "sku": "8RN6B8U4MERHRXP3",
+      "monthly_usd": "0.02"
+    },
+    {
+      "resource_id": "state-store",
+      "service": "Amazon DynamoDB",
+      "dimension": "ddb-write",
+      "quantity": "50000",
+      "unit": "operations/month",
+      "meter": "ddb-write",
+      "sku": "FGXVD96DKJMUASY3",
+      "monthly_usd": "0.03"
+    },
+    {
+      "resource_id": "state-store",
+      "service": "Amazon DynamoDB",
+      "dimension": "ddb-storage",
+      "quantity": "5",
+      "unit": "GB-month",
+      "meter": "ddb-storage",
+      "sku": "F3E2EDSYC6ZNW7XP",
+      "monthly_usd": "0.00"
+    },
+    {
+      "resource_id": "state-store",
+      "service": "Amazon DynamoDB",
+      "dimension": "ddb-pitr",
+      "quantity": "5",
+      "unit": "GB-month",
+      "meter": "ddb-pitr",
+      "sku": "TFXQN9PEG62G7A67",
+      "monthly_usd": "1.00"
+    },
+    {
+      "resource_id": "state-store",
+      "service": "Amazon DynamoDB",
+      "dimension": "ddb-read",
+      "quantity": "50000",
+      "unit": "operations/month",
+      "meter": "ddb-read",
+      "sku": "4W4ZMC46EHE8XTTZ",
+      "monthly_usd": "0.01"
+    },
+    {
+      "resource_id": "state-store",
+      "service": "Amazon DynamoDB",
+      "dimension": "interregion-transfer",
+      "quantity": "5",
+      "unit": "GB/month",
+      "meter": "",
+      "sku": "",
+      "monthly_usd": null
+    },
+    {
+      "resource_id": "keys",
+      "service": "AWS KMS",
+      "dimension": "kms-keys",
+      "quantity": "2",
+      "unit": "keys/month",
+      "meter": "kms-keys",
+      "sku": "U553K98XGDXCYHWS",
+      "monthly_usd": "2.00"
+    },
+    {
+      "resource_id": "keys",
+      "service": "AWS KMS",
+      "dimension": "kms-requests",
+      "quantity": "50000",
+      "unit": "requests/month",
+      "meter": "kms-requests",
+      "sku": "MFEBZPX8NHM5FY7Z",
+      "monthly_usd": "0.15"
+    },
+    {
+      "resource_id": "app-logs",
+      "service": "Amazon CloudWatch Logs",
+      "dimension": "logs-ingest",
+      "quantity": "5",
+      "unit": "GB/month",
+      "meter": "logs-ingest",
+      "sku": "S8QGXX5R2BKKMDSJ",
+      "monthly_usd": "2.50"
+    },
+    {
+      "resource_id": "app-logs",
+      "service": "Amazon CloudWatch Logs",
+      "dimension": "logs-storage",
+      "quantity": "5",
+      "unit": "GB-month",
+      "meter": "logs-storage",
+      "sku": "6K9ADYQAHV5KX9KZ",
+      "monthly_usd": "0.15"
+    },
+    {
+      "resource_id": "edge-web",
+      "service": "Amazon CloudFront",
+      "dimension": "cdn-https-requests",
+      "quantity": "50000",
+      "unit": "requests/month",
+      "meter": "cloudfront-us-https",
+      "sku": "NPFD6SEH9MXS8M4J",
+      "monthly_usd": "0.05"
+    },
+    {
+      "resource_id": "edge-web",
+      "service": "Amazon CloudFront",
+      "dimension": "cdn-viewer-egress",
+      "quantity": "5",
+      "unit": "GB/month",
+      "meter": "cloudfront-us-egress",
+      "sku": "GV2WFGX37Q9PDSHF",
+      "monthly_usd": "0.42"
+    },
+    {
+      "resource_id": "integration-workflow",
+      "service": "AWS Step Functions",
+      "dimension": "workflow-transitions",
+      "quantity": "1000",
+      "unit": "transitions/month",
+      "meter": "",
+      "sku": "",
+      "monthly_usd": null
+    },
+    {
+      "resource_id": "integration-workflow",
+      "service": "AWS Step Functions",
+      "dimension": "workflow-log-ingestion",
+      "quantity": "5",
+      "unit": "GB/month",
+      "meter": "logs-ingest",
+      "sku": "S8QGXX5R2BKKMDSJ",
+      "monthly_usd": "2.50"
+    },
+    {
+      "resource_id": "integration-workflow",
+      "service": "AWS Step Functions",
+      "dimension": "workflow-log-storage",
+      "quantity": "5",
+      "unit": "GB-month",
+      "meter": "logs-storage",
+      "sku": "6K9ADYQAHV5KX9KZ",
+      "monthly_usd": "0.15"
+    },
+    {
+      "resource_id": "integration-workflow",
+      "service": "AWS Step Functions",
+      "dimension": "workflow-traces",
+      "quantity": "1000",
+      "unit": "traces/month",
+      "meter": "",
+      "sku": "",
+      "monthly_usd": null
+    }
+  ],
+  "monthly_subtotal": "10.42",
+  "monthly_budget": "3000.00",
+  "budget_result": "within_budget",
+  "pending_meters": [
+    "identity:cognito-mau",
+    "identity:cognito-verification-email",
+    "state-store:interregion-transfer",
+    "integration-workflow:workflow-transitions",
+    "integration-workflow:workflow-traces"
+  ],
+  "coverage_percent": 73,
+  "pending_resources": [
+    "identity",
+    "integration-workflow",
+    "state-store"
+  ]
+}

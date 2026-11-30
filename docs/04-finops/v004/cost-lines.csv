@@ -1,0 +1,29 @@
+resource_id,service,dimension,quantity,unit,meter,sku,monthly_usd
+assets,Amazon S3,s3-standard-storage,5,GB-month,s3-standard-storage,WP9ANXZGBYYSGJEA,0.12
+assets,Amazon S3,s3-write,50000,requests/month,s3-write,E9YHNFENF4XQBZR6,0.25
+assets,Amazon S3,s3-read,50000,requests/month,s3-read,ZWQ6Q48CRJXX4FXE,0.02
+assets,Amazon S3,s3-egress,5,GB/month,internet-egress,HQEH3ZWJVT46JHRG,0.45
+identity,Amazon Cognito,cognito-mau,1000,MAU/month,,,
+identity,Amazon Cognito,cognito-verification-email,1000,messages/month,,,
+runner-api,Amazon API Gateway,http-api-requests,50000,requests/month,http-api-requests,FC2TWT2UEPTBKVBX,0.05
+runner-api,Amazon API Gateway,internet-egress,5,GB/month,internet-egress,HQEH3ZWJVT46JHRG,0.45
+api-compute,AWS Lambda,lambda-requests,50000,requests/month,lambda-requests,GU2ZS9HVP6QTQ7KE,0.01
+api-compute,AWS Lambda,lambda-x86-compute,5000000,milliseconds/month,lambda-x86-gb-seconds,TG3M4CAGBA3NYQBH,0.04
+integration-workers,AWS Lambda,lambda-requests,50000,requests/month,lambda-requests,GU2ZS9HVP6QTQ7KE,0.01
+integration-workers,AWS Lambda,lambda-x86-compute,5000000,milliseconds/month,lambda-x86-gb-seconds,TG3M4CAGBA3NYQBH,0.04
+queues,Amazon SQS,sqs-standard-requests,50000,requests/month,sqs-standard-requests,8RN6B8U4MERHRXP3,0.02
+state-store,Amazon DynamoDB,ddb-write,50000,operations/month,ddb-write,FGXVD96DKJMUASY3,0.03
+state-store,Amazon DynamoDB,ddb-storage,5,GB-month,ddb-storage,F3E2EDSYC6ZNW7XP,0.00
+state-store,Amazon DynamoDB,ddb-pitr,5,GB-month,ddb-pitr,TFXQN9PEG62G7A67,1.00
+state-store,Amazon DynamoDB,ddb-read,50000,operations/month,ddb-read,4W4ZMC46EHE8XTTZ,0.01
+state-store,Amazon DynamoDB,interregion-transfer,5,GB/month,,,
+keys,AWS KMS,kms-keys,2,keys/month,kms-keys,U553K98XGDXCYHWS,2.00
+keys,AWS KMS,kms-requests,50000,requests/month,kms-requests,MFEBZPX8NHM5FY7Z,0.15
+app-logs,Amazon CloudWatch Logs,logs-ingest,5,GB/month,logs-ingest,S8QGXX5R2BKKMDSJ,2.50
+app-logs,Amazon CloudWatch Logs,logs-storage,5,GB-month,logs-storage,6K9ADYQAHV5KX9KZ,0.15
+edge-web,Amazon CloudFront,cdn-https-requests,50000,requests/month,cloudfront-us-https,NPFD6SEH9MXS8M4J,0.05
+edge-web,Amazon CloudFront,cdn-viewer-egress,5,GB/month,cloudfront-us-egress,GV2WFGX37Q9PDSHF,0.42
+integration-workflow,AWS Step Functions,workflow-transitions,1000,transitions/month,,,
+integration-workflow,AWS Step Functions,workflow-log-ingestion,5,GB/month,logs-ingest,S8QGXX5R2BKKMDSJ,2.50
+integration-workflow,AWS Step Functions,workflow-log-storage,5,GB-month,logs-storage,6K9ADYQAHV5KX9KZ,0.15
+integration-workflow,AWS Step Functions,workflow-traces,1000,traces/month,,,
