@@ -1,0 +1,42 @@
+flowchart LR
+  api_compute["Inscripción y pago REST"]
+  app_logs["Registros de API y funciones"]
+  assets["Artefactos web privados"]
+  edge_web["Web pública para corredores"]
+  identity["Acceso de corredores"]
+  integration_workers["Pago Hacienda Nike y Gatorade"]
+  integration_workflow["Orquestación de conectores"]
+  keys["KMS Virginia y Ohio"]
+  queues["Colas y mensajes fallidos"]
+  roles["Roles de ejecución"]
+  runner_api["API JWT con CORS pendiente"]
+  state_store["Estado Virginia y diarios Virginia y Ohio"]
+  edge_web -->|"Sitio en español desde S3 privado"| assets
+  edge_web -->|"Alta e inicio de sesión desde el navegador"| identity
+  identity -->|"Acceso JWT desde navegador pendiente de CORS"| runner_api
+  runner_api -->|"Inscripción e inicio de pago por HTTPS"| api_compute
+  api_compute -->|"Intenciones y registro previo a confirmar"| state_store
+  integration_workflow -->|"Sondeo acotado y reintentos de conectores"| integration_workers
+  queues -->|"Lotes y manejo de mensajes fallidos"| integration_workers
+  integration_workers -->|"Registro de resultados de conectores"| state_store
+  api_compute -->|"Telemetría de solicitudes"| app_logs
+  integration_workers -->|"Telemetría de conectores"| app_logs
+  keys -.->|"Despliegue"| assets
+  identity -.->|"Despliegue"| runner_api
+  api_compute -.->|"Despliegue"| runner_api
+  keys -.->|"Despliegue"| runner_api
+  roles -.->|"Despliegue"| api_compute
+  app_logs -.->|"Despliegue"| api_compute
+  state_store -.->|"Despliegue"| api_compute
+  roles -.->|"Despliegue"| integration_workers
+  app_logs -.->|"Despliegue"| integration_workers
+  queues -.->|"Despliegue"| integration_workers
+  keys -.->|"Despliegue"| queues
+  keys -.->|"Despliegue"| state_store
+  keys -.->|"Despliegue"| app_logs
+  queues -.->|"Despliegue"| roles
+  state_store -.->|"Despliegue"| roles
+  app_logs -.->|"Despliegue"| roles
+  keys -.->|"Despliegue"| roles
+  assets -.->|"Despliegue"| edge_web
+  integration_workers -.->|"Despliegue"| integration_workflow

@@ -1,0 +1,195 @@
+schema_version: '1.0'
+modules:
+- module_id: api-gateway
+  repository: https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git
+  commit: eb5613c604ac7ff7de47a23abf8431f338f63cd8
+  candidate_version: 0.1.0
+  approval_status: approved
+  profile: jwt
+  configuration:
+    authorization_type: JWT
+    authorization_scopes: []
+    access_log_retention_days: 30
+    routes:
+    - POST /inscripciones
+    - POST /pagos
+    jwt:
+      issuer: issuer_url del pool por ambiente
+      audience:
+      - client_id del pool por ambiente
+    resource_ids:
+    - runner-api
+    deployment_scopes:
+    - Producción us-east-1
+    - Pruebas us-east-1
+- module_id: cloudfront
+  repository: https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git
+  commit: eb5613c604ac7ff7de47a23abf8431f338f63cd8
+  candidate_version: 0.1.0
+  approval_status: approved
+  profile: global
+  configuration:
+    deployment_scopes:
+    - Producción global con origen us-east-1
+    - Pruebas global con origen us-east-1
+    origin_domain_name: Dominio regional del bucket privado del mismo ambiente
+    origin_bucket_arn: ARN del bucket privado del mismo ambiente
+    web_acl_arn: null
+    logging_bucket_domain: null
+    resource_ids:
+    - edge-web
+- module_id: cloudwatch-logs
+  repository: https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git
+  commit: eb5613c604ac7ff7de47a23abf8431f338f63cd8
+  candidate_version: 0.1.0
+  approval_status: approved
+  profile: customer-managed
+  configuration:
+    retention_in_days: 30
+    resource_ids:
+    - app-logs
+    deployment_scopes:
+    - Producción us-east-1
+    - Pruebas us-east-1
+- module_id: cognito
+  repository: https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git
+  commit: eb5613c604ac7ff7de47a23abf8431f338f63cd8
+  candidate_version: 0.1.0
+  approval_status: approved
+  profile: web-app
+  configuration:
+    self_sign_up: true
+    mfa: OPTIONAL
+    deletion_protection: true
+    callback_urls:
+    - URL HTTPS aprobada por ambiente
+    resource_ids:
+    - identity
+    deployment_scopes:
+    - Producción us-east-1
+    - Pruebas us-east-1
+- module_id: dynamodb
+  repository: https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git
+  commit: eb5613c604ac7ff7de47a23abf8431f338f63cd8
+  candidate_version: 0.1.0
+  approval_status: approved
+  profile: on-demand
+  configuration:
+    partition_key: recordId
+    billing_mode: PAY_PER_REQUEST
+    deletion_protection_enabled: true
+    resource_ids:
+    - state-store
+    deployment_scopes:
+    - Producción us-east-1
+    - Pruebas us-east-1
+    - Recuperación us-east-2
+- module_id: iam
+  repository: https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git
+  commit: eb5613c604ac7ff7de47a23abf8431f338f63cd8
+  candidate_version: 0.1.0
+  approval_status: approved
+  profile: queue-worker-encrypted
+  configuration:
+    queue_arns:
+    - ARN de cola asignada
+    log_group_arns:
+    - ARN del grupo de la función
+    dynamodb_table_arns:
+    - ARN de tablas de escritura según la función
+    kms_key_arns:
+    - ARN de clave autorizada
+    resource_ids:
+    - roles
+    deployment_scopes:
+    - Producción us-east-1
+    - Pruebas us-east-1
+    s3_object_arns: []
+- module_id: kms
+  repository: https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git
+  commit: eb5613c604ac7ff7de47a23abf8431f338f63cd8
+  candidate_version: 0.1.0
+  approval_status: approved
+  profile: customer-policy
+  configuration:
+    deletion_window_in_days: 30
+    resource_ids:
+    - keys
+    deployment_scopes:
+    - Producción us-east-1
+    - Pruebas us-east-1
+    - Recuperación us-east-2
+- module_id: lambda
+  repository: https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git
+  commit: eb5613c604ac7ff7de47a23abf8431f338f63cd8
+  candidate_version: 0.1.0
+  approval_status: draft
+  profile: zip
+  configuration:
+    memory_size: 512
+    timeout: 10
+    runtime: python3.12
+    resource_ids:
+    - api-compute
+    deployment_scopes:
+    - Producción us-east-1
+    - Pruebas us-east-1
+- module_id: lambda
+  repository: https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git
+  commit: eb5613c604ac7ff7de47a23abf8431f338f63cd8
+  candidate_version: 0.1.0
+  approval_status: draft
+  profile: zip
+  configuration:
+    memory_size: 512
+    timeout: 25
+    runtime: python3.12
+    resource_ids:
+    - integration-workers
+    deployment_scopes:
+    - Producción us-east-1
+    - Pruebas us-east-1
+- module_id: s3
+  repository: https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git
+  commit: eb5613c604ac7ff7de47a23abf8431f338f63cd8
+  candidate_version: 0.1.0
+  approval_status: approved
+  profile: default
+  configuration:
+    versioning_enabled: true
+    resource_ids:
+    - assets
+    deployment_scopes:
+    - Producción us-east-1
+    - Pruebas us-east-1
+- module_id: sqs
+  repository: https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git
+  commit: eb5613c604ac7ff7de47a23abf8431f338f63cd8
+  candidate_version: 0.1.0
+  approval_status: draft
+  profile: standard-kms
+  configuration:
+    visibility_timeout_seconds: 180
+    max_receive_count: 5
+    kms_key_arn: ARN de clave del ambiente
+    resource_ids:
+    - queues
+    deployment_scopes:
+    - Producción us-east-1
+    - Pruebas us-east-1
+- module_id: step-functions
+  repository: https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git
+  commit: eb5613c604ac7ff7de47a23abf8431f338f63cd8
+  candidate_version: 0.1.0
+  approval_status: approved
+  profile: standard-workflow
+  configuration:
+    deployment_scopes:
+    - Producción us-east-1
+    - Pruebas us-east-1
+    lambda_function_arns:
+    - ARN de cada ZIP de pago, Hacienda, Nike y Gatorade del ambiente
+    definition: Invocar los ZIP autorizados para sondeo acotado, compuertas y reintentos
+      por conector. Entrada y salida exclusivamente técnicas.
+    resource_ids:
+    - integration-workflow

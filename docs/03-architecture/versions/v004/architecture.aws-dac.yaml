@@ -1,0 +1,227 @@
+Diagram:
+  DefinitionFiles:
+  - Type: URL
+    Url: https://raw.githubusercontent.com/awslabs/diagram-as-code/v0.24/definitions/definition-for-aws-icons-light.yaml
+  Resources:
+    Canvas:
+      Type: AWS::Diagram::Canvas
+      Children:
+      - ArchitectureCloud
+    ArchitectureCloud:
+      Type: AWS::Diagram::Cloud
+      Title: Arquitectura AWS
+      Direction: vertical
+      Align: expand
+      Children:
+      - ServiceRow
+      - DataRow
+    Access:
+      Type: AWS::Diagram::Resource
+      Title: Acceso
+      Direction: horizontal
+      BorderColor: rgba(209,219,229,255)
+      FillColor: rgba(249,251,253,255)
+      TitleColor: rgba(35,47,62,255)
+      Children:
+      - edge-web
+      - identity
+      - runner-api
+    Compute:
+      Type: AWS::Diagram::Resource
+      Title: Procesamiento
+      Direction: horizontal
+      BorderColor: rgba(209,219,229,255)
+      FillColor: rgba(249,251,253,255)
+      TitleColor: rgba(35,47,62,255)
+      Children:
+      - api-compute
+      - integration-workers
+      - integration-workflow
+    Data:
+      Type: AWS::Diagram::Resource
+      Title: Datos
+      Direction: horizontal
+      BorderColor: rgba(209,219,229,255)
+      FillColor: rgba(249,251,253,255)
+      TitleColor: rgba(35,47,62,255)
+      Children:
+      - assets
+      - state-store
+      - queues
+    Security:
+      Type: AWS::Diagram::Resource
+      Title: Seguridad
+      Direction: horizontal
+      BorderColor: rgba(209,219,229,255)
+      FillColor: rgba(249,251,253,255)
+      TitleColor: rgba(35,47,62,255)
+      Children:
+      - keys
+      - roles
+    Observability:
+      Type: AWS::Diagram::Resource
+      Title: Observabilidad
+      Direction: horizontal
+      BorderColor: rgba(209,219,229,255)
+      FillColor: rgba(249,251,253,255)
+      TitleColor: rgba(35,47,62,255)
+      Children:
+      - app-logs
+    ServiceRow:
+      Type: AWS::Diagram::HorizontalStack
+      Align: expand
+      Children:
+      - Access
+      - Compute
+    DataRow:
+      Type: AWS::Diagram::HorizontalStack
+      Align: expand
+      Children:
+      - Data
+      - Security
+      - Observability
+    api-compute:
+      Type: AWS::Lambda
+      Title: Inscripción y pago REST
+      Options:
+        GroupingOffset: true
+    app-logs:
+      Type: AWS::Logs
+      Title: 'Registros de API y
+
+        funciones'
+      Options:
+        GroupingOffset: true
+    assets:
+      Type: AWS::S3::Bucket
+      Title: Artefactos web privados
+      Options:
+        GroupingOffset: true
+    edge-web:
+      Type: AWS::CloudFront::Distribution
+      Title: 'Web pública para
+
+        corredores'
+      Options:
+        GroupingOffset: true
+    identity:
+      Type: AWS::Cognito::UserPool
+      Title: Acceso de corredores
+      Options:
+        GroupingOffset: true
+    integration-workers:
+      Type: AWS::Lambda
+      Title: 'Pago Hacienda Nike y
+
+        Gatorade'
+      Options:
+        GroupingOffset: true
+    integration-workflow:
+      Type: AWS::StepFunctions
+      Title: 'Orquestación de
+
+        conectores'
+      Options:
+        GroupingOffset: true
+    keys:
+      Type: AWS::KMS
+      Title: KMS Virginia y Ohio
+      Options:
+        GroupingOffset: true
+    queues:
+      Type: AWS::SQS
+      Title: Colas y mensajes fallidos
+      Options:
+        GroupingOffset: true
+    roles:
+      Type: AWS::IAM::Role
+      Title: Roles de ejecución
+      Options:
+        GroupingOffset: true
+    runner-api:
+      Type: AWS::ApiGatewayV2::Api
+      Title: 'Amazon API Gateway
+
+        API JWT con CORS
+
+        pendiente'
+      Options:
+        GroupingOffset: true
+    state-store:
+      Type: AWS::DynamoDB
+      Title: 'Estado Virginia y diarios
+
+        Virginia y Ohio'
+      Options:
+        GroupingOffset: true
+  Links:
+  - Source: edge-web
+    Target: assets
+    Type: orthogonal
+    LineColor: rgba(0,113,167,255)
+    LineWidth: 2
+    TargetArrowHead:
+      Type: Open
+  - Source: edge-web
+    Target: identity
+    Type: orthogonal
+    LineColor: rgba(52,75,97,255)
+    LineWidth: 2
+    TargetArrowHead:
+      Type: Open
+  - Source: identity
+    Target: runner-api
+    Type: orthogonal
+    LineColor: rgba(52,75,97,255)
+    LineWidth: 2
+    TargetArrowHead:
+      Type: Open
+  - Source: runner-api
+    Target: api-compute
+    Type: orthogonal
+    LineColor: rgba(52,75,97,255)
+    LineWidth: 2
+    TargetArrowHead:
+      Type: Open
+  - Source: api-compute
+    Target: state-store
+    Type: orthogonal
+    LineColor: rgba(52,75,97,255)
+    LineWidth: 2
+    TargetArrowHead:
+      Type: Open
+  - Source: integration-workflow
+    Target: integration-workers
+    Type: orthogonal
+    LineColor: rgba(52,75,97,255)
+    LineWidth: 2
+    TargetArrowHead:
+      Type: Open
+  - Source: queues
+    Target: integration-workers
+    Type: orthogonal
+    LineColor: rgba(52,75,97,255)
+    LineWidth: 2
+    TargetArrowHead:
+      Type: Open
+  - Source: integration-workers
+    Target: state-store
+    Type: orthogonal
+    LineColor: rgba(52,75,97,255)
+    LineWidth: 2
+    TargetArrowHead:
+      Type: Open
+  - Source: api-compute
+    Target: app-logs
+    Type: orthogonal
+    LineColor: rgba(52,75,97,255)
+    LineWidth: 2
+    TargetArrowHead:
+      Type: Open
+  - Source: integration-workers
+    Target: app-logs
+    Type: orthogonal
+    LineColor: rgba(52,75,97,255)
+    LineWidth: 2
+    TargetArrowHead:
+      Type: Open

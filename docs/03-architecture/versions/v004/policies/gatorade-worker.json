@@ -1,0 +1,48 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ConsumeGatoradeQueue",
+      "Effect": "Allow",
+      "Action": [
+        "sqs:DeleteMessage",
+        "sqs:GetQueueAttributes",
+        "sqs:ReceiveMessage"
+      ],
+      "Resource": [
+        "arn:aws:sqs:us-east-1:${AccountId}:lindora-prod-gatorade"
+      ]
+    },
+    {
+      "Sid": "WriteWorkerLogStreams",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": [
+        "arn:aws:logs:us-east-1:${AccountId}:log-group:/aws/lambda/lindora-prod-gatorade:log-stream:*"
+      ]
+    },
+    {
+      "Sid": "WriteIntegrationResult",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:PutItem"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:${AccountId}:table/lindora-prod-state"
+      ]
+    },
+    {
+      "Sid": "DecryptAssignedKey",
+      "Effect": "Allow",
+      "Action": [
+        "kms:Decrypt"
+      ],
+      "Resource": [
+        "arn:aws:kms:us-east-1:${AccountId}:key/${ProdKeyId}"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1726 @@
+{
+  "schema_version": "1.2",
+  "project_id": "aws-cloud-consulting-project-nike-costa-rica-02-lindora-run",
+  "source_issue": "https://github.com/aws-cloud-consulting-group/aws-cloud-consulting-project-nike-costa-rica-02-lindora-run/issues/2",
+  "region": "us-east-1",
+  "environment": "prod",
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "description": "Centralizar inscripción, pago, comprobantes y consulta de participación para corredores mayores de 18 años, incluidos extranjeros. Operación comercial en Costa Rica, interfaz en español y cobros en CRC.",
+      "source": "docs/01-discovery/transcripcion.md"
+    },
+    {
+      "requirement_id": "REQ-002",
+      "description": "Dimensionar para 5.000 visitas y 150 simultáneos en un día normal, 8.000 y 400 simultáneos en lanzamiento, 20.000 y 650 simultáneos el 20 de febrero y 18.000 el 21 de febrero, incluidas 15.000 visitas y 1.800 simultáneos de 06:00 a 08:00 hora de Costa Rica. Usuarios distintos estimados 4.000 en día normal, 6.500 en lanzamiento, 16.000 el 20 y 14.000 el 21. Ventanas CR de 12:00 a 14:00 en lanzamiento, 17:00 a 21:00 el 20 y 06:00 a 08:00 el 21.",
+      "source": "docs/01-discovery/ficha-proyecto.pdf"
+    },
+    {
+      "requirement_id": "REQ-003",
+      "description": "Verificar p95 inferior a 2 segundos durante 2 horas con 1.800 simultáneos. Excluir tiempo de digitación y pantalla de pagos. Mantener inscripción durante el pico.",
+      "source": "docs/01-discovery/ficha-proyecto.pdf"
+    },
+    {
+      "requirement_id": "REQ-004",
+      "description": "Operación 24/7 con disponibilidad mensual de 99,9 % para funciones propias y medición separada de fallas exclusivas de terceros. Preservar página y consulta de estado si falla una integración. Evitar interrupciones de mantenimiento en picos.",
+      "source": "docs/01-discovery/ficha-proyecto.pdf"
+    },
+    {
+      "requirement_id": "REQ-005",
+      "description": "RTO máximo de 60 minutos, incluida falla regional. RPO de hasta 5 minutos para datos no críticos. Pérdida cero de inscripciones confirmadas, pagos aprobados, comprobantes emitidos y sus vínculos. Registro durable independiente antes de confirmar, redundancia zonal y conciliación de pagos.",
+      "source": "docs/01-discovery/transcripcion.md"
+    },
+    {
+      "requirement_id": "REQ-006",
+      "description": "Integrar pagos por REST HTTPS y webhook, con conciliación y reintento sin duplicar cobros. El proveedor maneja números completos de tarjetas, códigos de seguridad y credenciales bancarias. Meta de conciliación automática de 99 % de inscripciones pagadas y meta comercial de 8.000 inscripciones pagadas.",
+      "source": "docs/01-discovery/transcripcion.md"
+    },
+    {
+      "requirement_id": "REQ-007",
+      "description": "Enviar comprobantes y consultar estados ante Hacienda por HTTPS, generar reporting tributario diario y hacer reintentos dentro de los plazos aplicables.",
+      "source": "docs/01-discovery/transcripcion.md"
+    },
+    {
+      "requirement_id": "REQ-008",
+      "description": "Sincronizar por VPN la API local de Nike con inscripciones pagadas, ingresos, impuestos, facturas y conciliación. Encolar y recuperar ante interrupciones.",
+      "source": "docs/01-discovery/transcripcion.md"
+    },
+    {
+      "requirement_id": "REQ-009",
+      "description": "Replicar por VPN en una sola dirección a SQL Server local de Gatorade en hasta cinco minutos cuando exista conectividad. Limitar el contenido a identificador de inscripción, categoría, fecha, estado de pago, importe, impuestos, número y clave de comprobante y estado ante Hacienda. Recuperar pendientes sin duplicados.",
+      "source": "docs/01-discovery/transcripcion.md"
+    },
+    {
+      "requirement_id": "REQ-010",
+      "description": "Cifrar datos de identificación, contacto, nacionalidad, nacimiento, emergencia, categoría, pago y facturación. Restringir destinatarios a los acordados. Producción en us-east-1, Ohio solo para recuperación. Nike y Gatorade conservan sus copias autorizadas en Costa Rica.",
+      "source": "docs/01-discovery/transcripcion.md"
+    },
+    {
+      "requirement_id": "REQ-011",
+      "description": "Mantener dos ambientes en AWS propiedad de Nike. Pruebas disponibles el 22-dic-2026 y producción con documentación el 15-ene-2027. Publicar el 18-ene, cerrar inscripción el 21-feb a las 09:00 CR y concluir consultas y administración el 17-mar-2027 inclusive. Exportar antes del cierre y eliminar recursos y copias después de verificar la entrega.",
+      "source": "docs/01-discovery/ficha-proyecto.pdf"
+    },
+    {
+      "requirement_id": "REQ-012",
+      "description": "Tope de consumo AWS de USD 3.000 mensuales durante dos meses y alertas al 75 % y 90 %. Soporte USD 2.000 por período y consumo previo dentro de la asignación inicial de infraestructura de USD 14.000. Cualquier aumento requiere autorización de Mariana.",
+      "source": "docs/01-discovery/ficha-proyecto.pdf"
+    },
+    {
+      "requirement_id": "REQ-013",
+      "description": "Entregar procedimientos, diagramas, infraestructura reproducible y transferencia de conocimiento. Probar las cuatro integraciones con datos ficticios incluidos fallos y reintentos, demostrar continuidad y ausencia de hallazgos altos o críticos pendientes. Andrés revisa técnicamente y Mariana acepta por escrito.",
+      "source": "docs/01-discovery/ficha-proyecto.pdf"
+    },
+    {
+      "requirement_id": "REQ-014",
+      "description": "Soporte normal de lunes a viernes, de 08:00 a 17:00 CR. Para críticos primera respuesta en 15 min y cobertura 24/7. Para menores, cuatro horas hábiles. Acompañamiento activo en lanzamiento, 20-feb 17:00–21:00 y 21-feb 05:00–10:00 CR.",
+      "source": "docs/01-discovery/ficha-proyecto.pdf"
+    },
+    {
+      "requirement_id": "REQ-015",
+      "description": "El diseño permite reutilización futura para 4.600, 5.200 y 6.000 usuarios distintos diarios a 3, 6 y 12 meses. La campaña autorizada termina el 17 de marzo.",
+      "source": "docs/01-discovery/ficha-proyecto.pdf"
+    },
+    {
+      "requirement_id": "REQ-016",
+      "description": "Presupuesto técnico total USD 60.000. Implementación USD 50.000, con USD 36.000 de programación y USD 14.000 de infraestructura. Operación dos períodos con USD 6.000 de consumo AWS y USD 4.000 de soporte. Primer avance de arquitectura y estimación el 11-dic-2026.",
+      "source": "docs/01-discovery/transcripcion.md"
+    },
+    {
+      "requirement_id": "REQ-017",
+      "description": "Separar datos de pruebas y producción. No solicitar datos clínicos. Contabilidad general, planillas e históricos permanecen en los sistemas locales. Hacienda recibe información tributaria y el proveedor de pago lo necesario para el cobro. Prohibido enviar bases a plataformas de análisis o publicidad. El desarrollador implementa código funcional y conectores.",
+      "source": "docs/01-discovery/transcripcion.md"
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "assets",
+      "aws_service": "Amazon S3",
+      "purpose": "Origen privado de artefactos en español, cifrado SSE-KMS, TLS y versiones por ambiente. Entregar el índice y recursos estáticos a CloudFront mediante OAC. El consumidor configura S3 GetObject y KMS Decrypt para cloudfront.amazonaws.com condicionados al ARN de la distribución del ambiente. Los artefactos carecen de datos personales.",
+      "dependencies": [
+        "keys"
+      ],
+      "sizing_assumptions": [
+        "Un bucket por ambiente en Virginia. Medir tamaño de la compilación, versiones, publicaciones y fallos de caché."
+      ]
+    },
+    {
+      "resource_id": "identity",
+      "aws_service": "Amazon Cognito",
+      "purpose": "User pool y cliente web público Cognito por ambiente en Virginia. Autorregistro y correo verificado. El baseline habilita SRP y refresh nativos. Probar alta, sesión y recuperación con el desarrollador. Para interfaz OAuth alojada queda pendiente el dominio. El navegador presenta un token del emisor y cliente del ambiente al API JWT.",
+      "dependencies": [],
+      "sizing_assumptions": [
+        "Un pool y un cliente por ambiente. MAU autenticados y volumen de correo pendientes. Visitas y usuarios únicos diarios no equivalen a MAU."
+      ]
+    },
+    {
+      "resource_id": "runner-api",
+      "aws_service": "Amazon API Gateway",
+      "purpose": "HTTP API regional JWT por ambiente con emisor y audiencia de Cognito. Rutas respaldadas en esta revisión para registrar intenciones e iniciar pagos. Las rutas de consulta y comprobante quedan pendientes de lectura autorizada de DynamoDB. Mantiene logs de acceso cifrados con KMS y un permiso Lambda limitado al API y stage.",
+      "dependencies": [
+        "identity",
+        "api-compute",
+        "keys"
+      ],
+      "sizing_assumptions": [
+        "Un API regional por ambiente. Resolver CORS para el navegador, comprobar límites y ráfagas y ensayar carga a 1.800 simultáneos durante dos horas."
+      ]
+    },
+    {
+      "resource_id": "api-compute",
+      "aws_service": "AWS Lambda",
+      "purpose": "Valida identidad y titularidad por sub, edad, reglas comerciales y CRC. Escribe intenciones condicionales con correlación opaca. Inicia pago por REST HTTPS con la misma clave de idempotencia y conserva intención pendiente ante fallas. Para una confirmación crítica controlada por la aplicación, exige escritura condicional del mismo evento en ambos diarios antes de responder. Lectura de estado, conciliación de escrituras parciales y producción de mensajes quedan pendientes.",
+      "dependencies": [
+        "roles",
+        "app-logs",
+        "state-store"
+      ],
+      "sizing_assumptions": [
+        "Una función por ambiente. Parámetros de partida: 512 MiB, x86_64 y tiempo límite de 10 s. Medir la duración facturable y separar tiempos de terceros."
+      ]
+    },
+    {
+      "resource_id": "integration-workers",
+      "aws_service": "AWS Lambda",
+      "purpose": "Cuatro funciones ZIP separadas por ambiente. Step Functions invoca el ZIP por IAM en ejecuciones acotadas. El handler obtiene un lote de su cola por ReceiveMessage, verifica resultado por operación y elimina solo mensajes procesados. Pago consulta por HTTPS y Hacienda emite o consulta por HTTPS sujeto a contratos y credenciales. Los ZIP de Nike y Gatorade permiten ensayo con datos ficticios. Integración local real, automatización y lectura autoritativa permanecen pendientes.",
+      "dependencies": [
+        "roles",
+        "app-logs",
+        "queues"
+      ],
+      "sizing_assumptions": [
+        "Cuatro funciones por ambiente. Parámetros de partida: 512 MiB, x86_64 y 25 s. Acotar lote, tiempo de recepción y reintentos de proveedores. Ensayar con la combinación fijada."
+      ]
+    },
+    {
+      "resource_id": "queues",
+      "aws_service": "Amazon SQS",
+      "purpose": "Cuatro colas Standard y una DLQ por cola. Aíslan conciliación de pago, Hacienda, Nike y Gatorade. Cifrado con KMS y TLS. El productor automatizado y el reproceso con permisos acotados quedan pendientes. Usar referencia opaca y distinguir fallos por mensaje. Entrega al menos una vez.",
+      "dependencies": [
+        "keys"
+      ],
+      "sizing_assumptions": [
+        "Ocho colas físicas por ambiente en Virginia. Visibilidad 180 s para funciones de 25 s y redrive al quinto intento. Medir envíos, recepciones vacías, eliminaciones y reprocesos por cola."
+      ]
+    },
+    {
+      "resource_id": "state-store",
+      "aws_service": "Amazon DynamoDB",
+      "purpose": "DynamoDB cifrado con estado y un diario separado en Virginia por ambiente y un diario independiente solo para producción en Ohio. IDs canónicos y PutItem condicional. Para las operaciones críticas bajo control propio, la respuesta de confirmación requiere persistencia independiente en ambos diarios. PITR de 35 días por tabla. La lectura, reconstrucción, conciliación de operaciones externas y conmutación quedan pendientes.",
+      "dependencies": [
+        "keys"
+      ],
+      "sizing_assumptions": [
+        "Dos tablas por ambiente en Virginia. Tabla adicional de recuperación en Ohio, separada de pruebas. Medir tamaños, unidades y almacenamiento de PITR en ambos ámbitos regionales."
+      ]
+    },
+    {
+      "resource_id": "keys",
+      "aws_service": "AWS KMS",
+      "purpose": "Una clave regional de Virginia por ambiente y una clave independiente de Ohio para el diario productivo. Rotación automática, servicio y contexto restringidos, controles de borrado y exportación verificada. Imputar cada clave compartida una vez.",
+      "dependencies": [],
+      "sizing_assumptions": [
+        "Virginia: una clave de producción y una de pruebas cuando estén activas. Ohio: una clave por mes operativo solo para recuperación. Medir solicitudes por región."
+      ]
+    },
+    {
+      "resource_id": "app-logs",
+      "aws_service": "Amazon CloudWatch Logs",
+      "purpose": "Grupos CloudWatch Logs con KMS y retención de 30 días por Lambda. Consolidar en este recurso económico la ingesta y el archivo de las funciones y los grupos de acceso del módulo API. El workflow conserva logs técnicos de servicio sin datos de ejecución, con uso separado en su propio pricing_input. Distinguir tiempos propios y de terceros y excluir PII, tokens y datos fiscales.",
+      "dependencies": [
+        "keys"
+      ],
+      "sizing_assumptions": [
+        "Cinco grupos Lambda más un grupo API por ambiente en Virginia. Medir bytes por evento, retención y eventuales consultas."
+      ]
+    },
+    {
+      "resource_id": "roles",
+      "aws_service": "AWS IAM",
+      "purpose": "Roles Lambda independientes delimitados por ARN de cola, tabla, logs y KMS. El perfil permite consumir SQS y PutItem en las tablas autorizadas. La entrada requiere una cola y conserva únicamente el permiso residual acotado al ARN de la cola de pago, sin consumirla. El rol de la máquina limita Lambda InvokeFunction a los ZIP de integración y se contabiliza con esa máquina.",
+      "dependencies": [
+        "queues",
+        "state-store",
+        "app-logs",
+        "keys"
+      ],
+      "sizing_assumptions": [
+        "Cinco roles Lambda por ambiente en Virginia. Separar roles y políticas de recurso entre ambientes."
+      ]
+    },
+    {
+      "resource_id": "edge-web",
+      "aws_service": "Amazon CloudFront",
+      "purpose": "Entrada HTTPS pública a la web en español para corredores en Costa Rica. Distribución de solo GET y HEAD con OAC SigV4, origen S3 privado y certificado del dominio CloudFront. El navegador usa Cognito y la API regional directamente. El despliegue requiere que Nike aporte un ARN WAFv2 CLOUDFRONT y un dominio de bucket de logs legacy compatible. Ambos insumos están pendientes.",
+      "dependencies": [
+        "assets"
+      ],
+      "sizing_assumptions": [
+        "Una distribución por ambiente. Cobertura PriceClass_All. Restringir la prueba a datos ficticios y aislar su origen. Solicitudes y transferencia pendientes de medir."
+      ]
+    },
+    {
+      "resource_id": "integration-workflow",
+      "aws_service": "AWS Step Functions",
+      "purpose": "Workflow Standard regional de ejecuciones acotadas iniciadas por operador autorizado en pruebas u operación asistida. Invoca por IAM únicamente los ZIP de integración con reintentos acotados. Los conectores reciben lotes desde su cola con el SDK y devuelven solo resultado técnico. Mantener fuera de la máquina los registros e identificadores de negocio. El inicio por agenda y el encolado automático permanecen pendientes.",
+      "dependencies": [
+        "integration-workers"
+      ],
+      "sizing_assumptions": [
+        "Una máquina Standard por ambiente. Medir ejecuciones, transiciones, trazas y logs técnicos."
+      ]
+    }
+  ],
+  "baselines": [
+    {
+      "module_id": "s3",
+      "repository": "https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git",
+      "commit": "eb5613c604ac7ff7de47a23abf8431f338f63cd8",
+      "candidate_version": "0.1.0",
+      "approval_status": "approved",
+      "profile": "default",
+      "configuration": {
+        "versioning_enabled": true,
+        "resource_ids": [
+          "assets"
+        ],
+        "deployment_scopes": [
+          "Producción us-east-1",
+          "Pruebas us-east-1"
+        ]
+      }
+    },
+    {
+      "module_id": "cognito",
+      "repository": "https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git",
+      "commit": "eb5613c604ac7ff7de47a23abf8431f338f63cd8",
+      "candidate_version": "0.1.0",
+      "approval_status": "approved",
+      "profile": "web-app",
+      "configuration": {
+        "self_sign_up": true,
+        "mfa": "OPTIONAL",
+        "deletion_protection": true,
+        "callback_urls": [
+          "URL HTTPS aprobada por ambiente"
+        ],
+        "resource_ids": [
+          "identity"
+        ],
+        "deployment_scopes": [
+          "Producción us-east-1",
+          "Pruebas us-east-1"
+        ]
+      }
+    },
+    {
+      "module_id": "api-gateway",
+      "repository": "https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git",
+      "commit": "eb5613c604ac7ff7de47a23abf8431f338f63cd8",
+      "candidate_version": "0.1.0",
+      "approval_status": "approved",
+      "profile": "jwt",
+      "configuration": {
+        "authorization_type": "JWT",
+        "authorization_scopes": [],
+        "access_log_retention_days": 30,
+        "routes": [
+          "POST /inscripciones",
+          "POST /pagos"
+        ],
+        "jwt": {
+          "issuer": "issuer_url del pool por ambiente",
+          "audience": [
+            "client_id del pool por ambiente"
+          ]
+        },
+        "resource_ids": [
+          "runner-api"
+        ],
+        "deployment_scopes": [
+          "Producción us-east-1",
+          "Pruebas us-east-1"
+        ]
+      }
+    },
+    {
+      "module_id": "lambda",
+      "repository": "https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git",
+      "commit": "eb5613c604ac7ff7de47a23abf8431f338f63cd8",
+      "candidate_version": "0.1.0",
+      "approval_status": "draft",
+      "profile": "zip",
+      "configuration": {
+        "memory_size": 512,
+        "timeout": 10,
+        "runtime": "python3.12",
+        "resource_ids": [
+          "api-compute"
+        ],
+        "deployment_scopes": [
+          "Producción us-east-1",
+          "Pruebas us-east-1"
+        ]
+      }
+    },
+    {
+      "module_id": "lambda",
+      "repository": "https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git",
+      "commit": "eb5613c604ac7ff7de47a23abf8431f338f63cd8",
+      "candidate_version": "0.1.0",
+      "approval_status": "draft",
+      "profile": "zip",
+      "configuration": {
+        "memory_size": 512,
+        "timeout": 25,
+        "runtime": "python3.12",
+        "resource_ids": [
+          "integration-workers"
+        ],
+        "deployment_scopes": [
+          "Producción us-east-1",
+          "Pruebas us-east-1"
+        ]
+      }
+    },
+    {
+      "module_id": "sqs",
+      "repository": "https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git",
+      "commit": "eb5613c604ac7ff7de47a23abf8431f338f63cd8",
+      "candidate_version": "0.1.0",
+      "approval_status": "draft",
+      "profile": "standard-kms",
+      "configuration": {
+        "visibility_timeout_seconds": 180,
+        "max_receive_count": 5,
+        "kms_key_arn": "ARN de clave del ambiente",
+        "resource_ids": [
+          "queues"
+        ],
+        "deployment_scopes": [
+          "Producción us-east-1",
+          "Pruebas us-east-1"
+        ]
+      }
+    },
+    {
+      "module_id": "dynamodb",
+      "repository": "https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git",
+      "commit": "eb5613c604ac7ff7de47a23abf8431f338f63cd8",
+      "candidate_version": "0.1.0",
+      "approval_status": "approved",
+      "profile": "on-demand",
+      "configuration": {
+        "partition_key": "recordId",
+        "billing_mode": "PAY_PER_REQUEST",
+        "deletion_protection_enabled": true,
+        "resource_ids": [
+          "state-store"
+        ],
+        "deployment_scopes": [
+          "Producción us-east-1",
+          "Pruebas us-east-1",
+          "Recuperación us-east-2"
+        ]
+      }
+    },
+    {
+      "module_id": "kms",
+      "repository": "https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git",
+      "commit": "eb5613c604ac7ff7de47a23abf8431f338f63cd8",
+      "candidate_version": "0.1.0",
+      "approval_status": "approved",
+      "profile": "customer-policy",
+      "configuration": {
+        "deletion_window_in_days": 30,
+        "resource_ids": [
+          "keys"
+        ],
+        "deployment_scopes": [
+          "Producción us-east-1",
+          "Pruebas us-east-1",
+          "Recuperación us-east-2"
+        ]
+      }
+    },
+    {
+      "module_id": "cloudwatch-logs",
+      "repository": "https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git",
+      "commit": "eb5613c604ac7ff7de47a23abf8431f338f63cd8",
+      "candidate_version": "0.1.0",
+      "approval_status": "approved",
+      "profile": "customer-managed",
+      "configuration": {
+        "retention_in_days": 30,
+        "resource_ids": [
+          "app-logs"
+        ],
+        "deployment_scopes": [
+          "Producción us-east-1",
+          "Pruebas us-east-1"
+        ]
+      }
+    },
+    {
+      "module_id": "iam",
+      "repository": "https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git",
+      "commit": "eb5613c604ac7ff7de47a23abf8431f338f63cd8",
+      "candidate_version": "0.1.0",
+      "approval_status": "approved",
+      "profile": "queue-worker-encrypted",
+      "configuration": {
+        "queue_arns": [
+          "ARN de cola asignada"
+        ],
+        "log_group_arns": [
+          "ARN del grupo de la función"
+        ],
+        "dynamodb_table_arns": [
+          "ARN de tablas de escritura según la función"
+        ],
+        "kms_key_arns": [
+          "ARN de clave autorizada"
+        ],
+        "resource_ids": [
+          "roles"
+        ],
+        "deployment_scopes": [
+          "Producción us-east-1",
+          "Pruebas us-east-1"
+        ],
+        "s3_object_arns": []
+      }
+    },
+    {
+      "module_id": "cloudfront",
+      "repository": "https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git",
+      "commit": "eb5613c604ac7ff7de47a23abf8431f338f63cd8",
+      "candidate_version": "0.1.0",
+      "approval_status": "approved",
+      "profile": "global",
+      "configuration": {
+        "deployment_scopes": [
+          "Producción global con origen us-east-1",
+          "Pruebas global con origen us-east-1"
+        ],
+        "origin_domain_name": "Dominio regional del bucket privado del mismo ambiente",
+        "origin_bucket_arn": "ARN del bucket privado del mismo ambiente",
+        "web_acl_arn": null,
+        "logging_bucket_domain": null,
+        "resource_ids": [
+          "edge-web"
+        ]
+      }
+    },
+    {
+      "module_id": "step-functions",
+      "repository": "https://github.com/marcor0311/aws-cloud-consultant-baseline-modules.git",
+      "commit": "eb5613c604ac7ff7de47a23abf8431f338f63cd8",
+      "candidate_version": "0.1.0",
+      "approval_status": "approved",
+      "profile": "standard-workflow",
+      "configuration": {
+        "deployment_scopes": [
+          "Producción us-east-1",
+          "Pruebas us-east-1"
+        ],
+        "lambda_function_arns": [
+          "ARN de cada ZIP de pago, Hacienda, Nike y Gatorade del ambiente"
+        ],
+        "definition": "Invocar los ZIP autorizados para sondeo acotado, compuertas y reintentos por conector. Entrada y salida exclusivamente técnicas.",
+        "resource_ids": [
+          "integration-workflow"
+        ]
+      }
+    }
+  ],
+  "missing_baselines": [],
+  "decisions": [
+    {
+      "adr_id": "ADR-001",
+      "title": "Acceso de corredores",
+      "decision": "Combinar Sitio estático y Serverless con API del catálogo. Servir la web pública de corredores en español con CloudFront global y origen S3 privado con OAC. El navegador se autentica contra Cognito web-app y llama al HTTP API JWT regional con emisor y audiencia propios. Verificar token_use y sub en la función. El WAF, el bucket de logs legacy, la confirmación de URLs finales y la prueba del flujo nativo y la habilitación de CORS condicionan la activación. REQ-001, 003, 004, 010–011 y 013.",
+      "alternatives": [
+        "CloudFront regional con OAC y S3 privado",
+        "OAuth de código con interfaz alojada de Cognito",
+        "Web de tres capas con ALB y ECS"
+      ],
+      "tradeoffs": [
+        "La cobertura global evita restringir la selección de puntos de presencia y se validará desde Costa Rica. Ambos perfiles exigen WAF global y logging legacy.",
+        "Cognito alojado exige un dominio que debe aportar el consumidor. Con SRP el desarrollador gestiona sesión, verificación y recuperación en la web.",
+        "ALB y ECS añadirían certificado y red sin aportar el origen estático acordado."
+      ]
+    },
+    {
+      "adr_id": "ADR-002",
+      "title": "Inscripción y cobros",
+      "decision": "Relacionar la inscripción adulta con el pago en CRC mediante identificador estable e idempotente. La app crea la intención y abre la pantalla del proveedor. El proveedor gestiona los datos de tarjeta y banca. Si falla, la intención permanece pendiente. El resultado final se verifica contra el proveedor, con reintento idempotente y objetivo de conciliación del 99 %. El webhook queda pendiente porque el emisor no está acreditado para JWT o SigV4. REQ-001, 004 y 006.",
+      "alternatives": [
+        "Webhook directo autenticado por el proveedor",
+        "HTTP API IAM para integración entre sistemas",
+        "Consulta REST y conciliación"
+      ],
+      "tradeoffs": [
+        "El API JWT exige autorización en todas sus rutas. No se dispone de autorización compatible de webhook confirmada por el proveedor.",
+        "SigV4 solo es viable si el proveedor lo soporta y aporta identidad autorizada. Se conserva la conciliación REST, cuya periodicidad automática queda pendiente por productor y lectura."
+      ]
+    },
+    {
+      "adr_id": "ADR-003",
+      "title": "Colas de integraciones",
+      "decision": "Combinar Serverless por eventos con SQS Standard cifrado, Step Functions Standard y Lambda ZIP. Mantener una cola y DLQ por destino. Una ejecución acotada iniciada por operador autorizado invoca los ZIP por IAM. Cada ZIP recibe y confirma solo su lote mediante SDK. Evitar que la máquina reciba datos de negocio. Para pago y Hacienda se conserva HTTPS. Nike requiere API privada por VPN. Gatorade requiere SQL Server por VPN en una dirección con los campos de REQ-009 y objetivo de cinco minutos al haber conectividad. Productores, agenda y permisos para estado autoritativo quedan pendientes. REQ-006–010 y 013.",
+      "alternatives": [
+        "Mapeo directo de Lambda al baseline SQS",
+        "EventBridge custom-bus con destinos SQS o Lambda",
+        "Procesamiento síncrono en el API"
+      ],
+      "tradeoffs": [
+        "El catálogo excluye el mapeo directo en AWS Emulator 1.0.385. La invocación por Step Functions y el sondeo desde ZIP requieren validar identidad de invocación, lotes, límites y reintentos.",
+        "EventBridge resuelve encaminamiento por patrón, sujeto a un publicador autorizado. No aporta agenda, permisos a la aplicación ni enlace VPN.",
+        "Las colas aíslan fallas de terceros. La entrega al menos una vez exige idempotencia de cada efecto, visibilidad suficiente y tratamiento explícito de DLQ."
+      ]
+    },
+    {
+      "adr_id": "ADR-004",
+      "title": "Diario y recuperación",
+      "decision": "Mantener DynamoDB On Demand con PITR por tabla y almacenamiento multi-AZ regional. Antes de confirmar datos críticos de control de la aplicación, registrar el mismo evento canónico de manera condicional en el diario separado de Virginia y Ohio. Si un diario falla, conservar el estado pendiente y reconciliar mediante el identificador estable. Probar fallos durante escrituras parciales, cobros o comprobantes ya aceptados por terceros, replay, reconstrucción y recuperación regional. REQ-004, 005 y 010.",
+      "alternatives": [
+        "DynamoDB Global Tables",
+        "RDS PostgreSQL Multi-AZ",
+        "Restauración local con PITR"
+      ],
+      "tradeoffs": [
+        "El módulo DynamoDB no crea réplicas globales. La réplica asíncrona tampoco demuestra pérdida cero para confirmaciones.",
+        "RDS Multi-AZ no resuelve por sí solo recuperación interregional ni conserva acceso SQL Server a Gatorade. PITR local mitiga errores de datos, mientras la recuperación completa y el RPO no crítico siguen sujetos a verificación.",
+        "La doble escritura aumenta latencia y puede degradar la confirmación durante falla regional. El diario por sí solo no acredita el RTO de 60 min, el RPO de 5 min ni el SLO de 99,9 %."
+      ]
+    },
+    {
+      "adr_id": "ADR-005",
+      "title": "Uso para FinOps",
+      "decision": "Usar el tope AWS aprobado de USD 3.000 mensuales durante dos meses, con alertas 75 % y 90 %. Separar producción, pruebas y alistamiento previo en Virginia, Ohio de recuperación y audiencia de CloudFront. La referencia de campaña deriva 158.000 visitas del 18-ene al 17-feb y 168.000 del 18-feb al 17-mar, aplicando 5.000 diarias y sustituyendo los días especiales del alcance. La fecha de cierre de inscripciones no cierra las consultas. Visitas, concurrencia y usuarios diarios ayudan a dimensionar pruebas y no se convierten a solicitudes, bytes ni MAU sin mediciones. REQ-002, 003, 010–012, 015–016.",
+      "alternatives": [
+        "Separar campaña por período y ambiente",
+        "Una única carga mensual de referencia"
+      ],
+      "tradeoffs": [
+        "Preservar por separado el alistamiento de pruebas y la duración real antes de la campaña. Las proyecciones de reutilización son escenarios de rendimiento, sin meses financiados adicionales.",
+        "FinOps debe cerrar cantidades pendientes con telemetría y mapear los dos períodos operativos al ciclo de facturación. Imputar cada grupo de logs, clave, y flujo de transferencia al origen que corresponda una sola vez.",
+        "El contrato tipado obliga a declarar us-east-1 como región de paquete. La huella global de CloudFront queda en sus atributos. Ohio se distingue en la nota de recuperación del recurso y los supuestos de uso. No sumar su consumo a Virginia."
+      ]
+    },
+    {
+      "adr_id": "ADR-006",
+      "title": "Operación y cierre",
+      "decision": "Aislar producción y pruebas en la propiedad AWS de Nike y limitar Ohio a recuperación. Pruebas el 22 dic 2026 y entrega productiva documentada el 15 ene 2027. Operar del 18 ene al 17 mar inclusive y cerrar inscripciones el 21 feb a las 09:00 CR. Correlacionar monitoreo sin PII y separar disponibilidad propia de fallas de terceros. Exportar a Nike, validar integridad y eliminación de copias y retirar recursos al finalizar. Revisar con Andrés y requerir aceptación escrita de Mariana. REQ-004, 011 y 013–017.",
+      "alternatives": [
+        "Operación continua para futuras campañas",
+        "Campaña acotada con infraestructura reutilizable"
+      ],
+      "tradeoffs": [
+        "Conservar los procedimientos y patrones reutilizables. Las proyecciones a 3, 6 y 12 meses no financian recursos activos tras el cierre.",
+        "Medir p95, continuidad, RTO y RPO, recuperación de confirmaciones y métricas de las cuatro integraciones. Incorporar acompañamiento y escalamiento de REQ-014. La aceptación exige seguridad sin hallazgos altos o críticos."
+      ]
+    },
+    {
+      "adr_id": "ADR-007",
+      "title": "Pruebas de aceptación",
+      "decision": "Acordar con Andrés protocolos y evidencias para 1.800 usuarios simultáneos durante dos horas con p95 menor a 2 s, disponibilidad mensual propia de 99,9 %, y RTO de 60 min y RPO de 5 min no crítico ante falla regional. Probar pérdida cero de operaciones críticas, corte de cada proveedor, restauración, replay sin duplicados, filtro de Gatorade, seguridad, exportación y retiro. Usar datos ficticios con el desarrollador en los cuatro conectores. REQ-003–010, 011, 013–014 y 017.",
+      "alternatives": [
+        "Pruebas aisladas por componente",
+        "Pruebas por flujo con fallos inducidos y recuperación"
+      ],
+      "tradeoffs": [
+        "Los ensayos por componente permiten adelantar pruebas con servicios simulados. La aceptación requiere además flujos completos con los proveedores y conectividad autorizada.",
+        "Las fechas de pico requieren acompañamiento y congelamiento de cambios con interrupción visible. Coordinar equipos, ventanas y escalamiento antes del lanzamiento."
+      ]
+    }
+  ],
+  "security_controls": [
+    {
+      "control_id": "SEC-001",
+      "description": "Rol Lambda de registro por ambiente, ARN parametrizados. Aplicar PutItem condicional para intenciones y diarios. El perfil requiere una cola; asociar solo la cola de pago y verificar el permiso residual. Verificar sub y token_use del JWT. Excluir PII y secretos de logs.",
+      "policy_as_code_path": "policies/registration-writer.json",
+      "iam_policy": {
+        "version": "2012-10-17",
+        "statements": [
+          {
+            "sid": "ConsumeAssignedQueue",
+            "effect": "Allow",
+            "actions": [
+              "sqs:DeleteMessage",
+              "sqs:GetQueueAttributes",
+              "sqs:ReceiveMessage"
+            ],
+            "resources": [
+              "arn:aws:sqs:us-east-1:${AccountId}:lindora-prod-payment"
+            ]
+          },
+          {
+            "sid": "WriteLogStreams",
+            "effect": "Allow",
+            "actions": [
+              "logs:CreateLogStream",
+              "logs:PutLogEvents"
+            ],
+            "resources": [
+              "arn:aws:logs:us-east-1:${AccountId}:log-group:/aws/lambda/lindora-prod-api:log-stream:*"
+            ]
+          },
+          {
+            "sid": "WriteRegistration",
+            "effect": "Allow",
+            "actions": [
+              "dynamodb:PutItem"
+            ],
+            "resources": [
+              "arn:aws:dynamodb:us-east-1:${AccountId}:table/lindora-prod-state",
+              "arn:aws:dynamodb:us-east-1:${AccountId}:table/lindora-prod-journal",
+              "arn:aws:dynamodb:us-east-2:${AccountId}:table/lindora-dr-journal"
+            ]
+          },
+          {
+            "sid": "DecryptAssignedKey",
+            "effect": "Allow",
+            "actions": [
+              "kms:Decrypt"
+            ],
+            "resources": [
+              "arn:aws:kms:us-east-1:${AccountId}:key/${ProdKeyId}"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "control_id": "SEC-002",
+      "description": "Rol Lambda del conector Gatorade restringido a su cola, escritura de resultados y logs propios. Replicar el patrón con ARN propios para cada conector. El desarrollador aplica la lista REQ-009 y valida entrega idempotente con datos ficticios antes de habilitar el destino.",
+      "policy_as_code_path": "policies/gatorade-worker.json",
+      "iam_policy": {
+        "version": "2012-10-17",
+        "statements": [
+          {
+            "sid": "ConsumeGatoradeQueue",
+            "effect": "Allow",
+            "actions": [
+              "sqs:DeleteMessage",
+              "sqs:GetQueueAttributes",
+              "sqs:ReceiveMessage"
+            ],
+            "resources": [
+              "arn:aws:sqs:us-east-1:${AccountId}:lindora-prod-gatorade"
+            ]
+          },
+          {
+            "sid": "WriteWorkerLogStreams",
+            "effect": "Allow",
+            "actions": [
+              "logs:CreateLogStream",
+              "logs:PutLogEvents"
+            ],
+            "resources": [
+              "arn:aws:logs:us-east-1:${AccountId}:log-group:/aws/lambda/lindora-prod-gatorade:log-stream:*"
+            ]
+          },
+          {
+            "sid": "WriteIntegrationResult",
+            "effect": "Allow",
+            "actions": [
+              "dynamodb:PutItem"
+            ],
+            "resources": [
+              "arn:aws:dynamodb:us-east-1:${AccountId}:table/lindora-prod-state"
+            ]
+          },
+          {
+            "sid": "DecryptAssignedKey",
+            "effect": "Allow",
+            "actions": [
+              "kms:Decrypt"
+            ],
+            "resources": [
+              "arn:aws:kms:us-east-1:${AccountId}:key/${ProdKeyId}"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "control_id": "SEC-003",
+      "description": "KMS limita consumidores por ambiente y ARN o contexto de cifrado. CloudWatch Logs se limita al ARN del grupo. SQS usa TLS, CMK y redrive desde su cola. S3 bloquea acceso público, exige TLS y SSE-KMS. El consumidor limita s3:GetObject y kms:Decrypt de OAC al ARN CloudFront con AWS:SourceArn. Excluir PII, credenciales, tokens y datos fiscales de telemetría y de mensajes.",
+      "policy_as_code_path": null,
+      "iam_policy": null
+    },
+    {
+      "control_id": "SEC-004",
+      "description": "Verificar edad, minimización de datos, consentimiento y aviso de privacidad. Aislar ambos ambientes, usar datos ficticios en pruebas y limitar los destinatarios conforme a REQ-010 y REQ-017. Exportar con verificación de integridad y retirar todas las copias de nube tras la aceptación de Nike.",
+      "policy_as_code_path": null,
+      "iam_policy": null
+    },
+    {
+      "control_id": "SEC-005",
+      "description": "Rol de la máquina Standard con confianza states.amazonaws.com acotada a la máquina y cuenta cuando sea configurable. Limitar la invocación a los ARN de cuatro funciones nombradas y sus calificadores por ambiente. El ejemplo documenta la política de invocación de producción. Reservar StartExecution a un operador autorizado y mantener entradas, salidas y trazas exclusivamente técnicas.",
+      "policy_as_code_path": "policies/integration-invocation.json",
+      "iam_policy": {
+        "version": "2012-10-17",
+        "statements": [
+          {
+            "sid": "InvokeIntegrationFunctions",
+            "effect": "Allow",
+            "actions": [
+              "lambda:InvokeFunction"
+            ],
+            "resources": [
+              "arn:aws:lambda:us-east-1:${AccountId}:function:lindora-prod-payment",
+              "arn:aws:lambda:us-east-1:${AccountId}:function:lindora-prod-payment:*",
+              "arn:aws:lambda:us-east-1:${AccountId}:function:lindora-prod-hacienda",
+              "arn:aws:lambda:us-east-1:${AccountId}:function:lindora-prod-hacienda:*",
+              "arn:aws:lambda:us-east-1:${AccountId}:function:lindora-prod-nike",
+              "arn:aws:lambda:us-east-1:${AccountId}:function:lindora-prod-nike:*",
+              "arn:aws:lambda:us-east-1:${AccountId}:function:lindora-prod-gatorade",
+              "arn:aws:lambda:us-east-1:${AccountId}:function:lindora-prod-gatorade:*"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "cost_assumptions": [
+    {
+      "resource_id": "keys",
+      "metric": "KMS Virginia producción P1 y P2",
+      "quantity": "1",
+      "unit": "keys/month"
+    },
+    {
+      "resource_id": "keys",
+      "metric": "KMS Virginia pruebas P1 y P2",
+      "quantity": "1",
+      "unit": "keys/month"
+    },
+    {
+      "resource_id": "keys",
+      "metric": "KMS Ohio us-east-2 recuperación P1 y P2 cuota regional separada",
+      "quantity": "1",
+      "unit": "keys/month"
+    }
+  ],
+  "economic_contract": {
+    "budget": {
+      "status": "known",
+      "amount": "3000.00",
+      "currency": "USD",
+      "period": "month",
+      "source": {
+        "source_type": "client",
+        "source_reference": "Handoff del agente 2, budget. docs/01-discovery/ficha-proyecto.pdf y REQ-012",
+        "notes": "Tope aprobado de USD 3.000 por mes por dos meses, USD 6.000 en total. Alertas al 75 % y 90 %, USD 2.250 y USD 2.700 respectivamente. P1 18-ene a 17-feb y P2 18-feb a 17-mar de 2027 como ventanas de campaña de referencia. El alistamiento previo corresponde a infraestructura inicial y el soporte se asigna por separado."
+      }
+    },
+    "contract_version": "1.1",
+    "pricing_inputs": [
+      {
+        "resource_id": "assets",
+        "region": "us-east-1",
+        "service_type": "s3",
+        "aws_service": "Amazon S3",
+        "service_code": "AmazonS3",
+        "dimensions": [
+          {
+            "dimension_id": "s3-standard-storage",
+            "quantity": "5",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (5 GB-month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-001",
+              "REQ-011"
+            ],
+            "missing_reason": null,
+            "metric": "storage",
+            "unit": "GB-month",
+            "storage_class": "STANDARD",
+            "operation": null,
+            "destination": null
+          },
+          {
+            "dimension_id": "s3-write",
+            "quantity": "50000",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (50000 requests/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-011"
+            ],
+            "missing_reason": null,
+            "metric": "requests",
+            "unit": "requests/month",
+            "storage_class": null,
+            "operation": "PUT",
+            "destination": null
+          },
+          {
+            "dimension_id": "s3-read",
+            "quantity": "50000",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (50000 requests/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-011"
+            ],
+            "missing_reason": null,
+            "metric": "requests",
+            "unit": "requests/month",
+            "storage_class": null,
+            "operation": "GET",
+            "destination": null
+          },
+          {
+            "dimension_id": "s3-egress",
+            "quantity": "5",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (5 GB/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-011"
+            ],
+            "missing_reason": null,
+            "metric": "data_transfer_out",
+            "unit": "GB/month",
+            "storage_class": null,
+            "operation": null,
+            "destination": "internet"
+          }
+        ]
+      },
+      {
+        "resource_id": "identity",
+        "region": "us-east-1",
+        "service_type": "cognito",
+        "aws_service": "Amazon Cognito",
+        "service_code": "AmazonCognito",
+        "dimensions": [
+          {
+            "dimension_id": "cognito-mau",
+            "quantity": "1000",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (1000 MAU/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-001",
+              "REQ-002"
+            ],
+            "missing_reason": null,
+            "metric": "monthly-active-users",
+            "unit": "MAU/month",
+            "pricing_attributes": {}
+          },
+          {
+            "dimension_id": "cognito-verification-email",
+            "quantity": "1000",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (1000 messages/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-001",
+              "REQ-010"
+            ],
+            "missing_reason": null,
+            "metric": "verification-email",
+            "unit": "messages/month",
+            "pricing_attributes": {}
+          }
+        ]
+      },
+      {
+        "resource_id": "runner-api",
+        "region": "us-east-1",
+        "service_type": "api_gateway",
+        "aws_service": "Amazon API Gateway",
+        "service_code": "AmazonApiGateway",
+        "api_type": "HTTP",
+        "dimensions": [
+          {
+            "dimension_id": "http-api-requests",
+            "quantity": "50000",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (50000 requests/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-002",
+              "REQ-003"
+            ],
+            "missing_reason": null,
+            "metric": "api_requests",
+            "unit": "requests/month",
+            "destination": null
+          },
+          {
+            "dimension_id": "internet-egress",
+            "quantity": "5",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (5 GB/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-002",
+              "REQ-010"
+            ],
+            "missing_reason": null,
+            "metric": "data_transfer_out",
+            "unit": "GB/month",
+            "destination": "internet"
+          }
+        ]
+      },
+      {
+        "resource_id": "api-compute",
+        "region": "us-east-1",
+        "service_type": "lambda",
+        "aws_service": "AWS Lambda",
+        "service_code": "AWSLambda",
+        "dimensions": [
+          {
+            "dimension_id": "lambda-requests",
+            "quantity": "50000",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (50000 requests/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-002",
+              "REQ-003",
+              "REQ-006"
+            ],
+            "missing_reason": null,
+            "metric": "invocations",
+            "unit": "requests/month",
+            "memory_mb": null,
+            "architecture": null
+          },
+          {
+            "dimension_id": "lambda-x86-compute",
+            "quantity": "5000000",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (5000000 milliseconds/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-003"
+            ],
+            "missing_reason": null,
+            "metric": "compute_duration",
+            "unit": "milliseconds/month",
+            "memory_mb": 512,
+            "architecture": "x86_64"
+          }
+        ]
+      },
+      {
+        "resource_id": "integration-workers",
+        "region": "us-east-1",
+        "service_type": "lambda",
+        "aws_service": "AWS Lambda",
+        "service_code": "AWSLambda",
+        "dimensions": [
+          {
+            "dimension_id": "lambda-requests",
+            "quantity": "50000",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (50000 requests/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-002",
+              "REQ-003",
+              "REQ-006"
+            ],
+            "missing_reason": null,
+            "metric": "invocations",
+            "unit": "requests/month",
+            "memory_mb": null,
+            "architecture": null
+          },
+          {
+            "dimension_id": "lambda-x86-compute",
+            "quantity": "5000000",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (5000000 milliseconds/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-003"
+            ],
+            "missing_reason": null,
+            "metric": "compute_duration",
+            "unit": "milliseconds/month",
+            "memory_mb": 512,
+            "architecture": "x86_64"
+          }
+        ]
+      },
+      {
+        "resource_id": "queues",
+        "region": "us-east-1",
+        "service_type": "sqs",
+        "aws_service": "Amazon SQS",
+        "service_code": "AWSQueueService",
+        "dimensions": [
+          {
+            "dimension_id": "sqs-standard-requests",
+            "quantity": "50000",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (50000 requests/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-006",
+              "REQ-007",
+              "REQ-008",
+              "REQ-009"
+            ],
+            "missing_reason": null,
+            "metric": "standard-requests",
+            "unit": "requests/month",
+            "pricing_attributes": {
+              "queue_type": "Standard"
+            }
+          }
+        ]
+      },
+      {
+        "resource_id": "state-store",
+        "region": "us-east-1",
+        "service_type": "dynamodb",
+        "aws_service": "Amazon DynamoDB",
+        "service_code": "AmazonDynamoDB",
+        "billing_mode": "PAY_PER_REQUEST",
+        "dimensions": [
+          {
+            "dimension_id": "ddb-write",
+            "quantity": "50000",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (50000 operations/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-005"
+            ],
+            "missing_reason": null,
+            "metric": "write_requests",
+            "unit": "operations/month",
+            "average_item_size_kb": "1",
+            "read_consistency": null,
+            "table_class": null,
+            "destination": null
+          },
+          {
+            "dimension_id": "ddb-storage",
+            "quantity": "5",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (5 GB-month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-005",
+              "REQ-010"
+            ],
+            "missing_reason": null,
+            "metric": "table_storage",
+            "unit": "GB-month",
+            "average_item_size_kb": null,
+            "read_consistency": null,
+            "table_class": "STANDARD",
+            "destination": null
+          },
+          {
+            "dimension_id": "ddb-pitr",
+            "quantity": "5",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (5 GB-month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-005"
+            ],
+            "missing_reason": null,
+            "metric": "pitr_storage",
+            "unit": "GB-month",
+            "average_item_size_kb": null,
+            "read_consistency": null,
+            "table_class": null,
+            "destination": null
+          },
+          {
+            "dimension_id": "ddb-read",
+            "quantity": "50000",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (50000 operations/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-001",
+              "REQ-005"
+            ],
+            "missing_reason": null,
+            "metric": "read_requests",
+            "unit": "operations/month",
+            "average_item_size_kb": "1",
+            "read_consistency": "strong",
+            "table_class": null,
+            "destination": null
+          },
+          {
+            "dimension_id": "interregion-transfer",
+            "quantity": "5",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (5 GB/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-005",
+              "REQ-010"
+            ],
+            "missing_reason": null,
+            "metric": "data_transfer_out",
+            "unit": "GB/month",
+            "average_item_size_kb": null,
+            "read_consistency": null,
+            "table_class": null,
+            "destination": "cross_region"
+          }
+        ]
+      },
+      {
+        "resource_id": "keys",
+        "region": "us-east-1",
+        "service_type": "kms",
+        "aws_service": "AWS KMS",
+        "service_code": "awskms",
+        "dimensions": [
+          {
+            "dimension_id": "kms-keys",
+            "quantity": "2",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-005",
+              "notes": "P1 y P2 Virginia: una clave de producción y una de pruebas, contadas una vez al mes. Previo al lanzamiento: una clave por cada ambiente activo. La clave de Ohio se consigna por separado."
+            },
+            "requirement_ids": [
+              "REQ-010"
+            ],
+            "missing_reason": null,
+            "metric": "customer_managed_keys",
+            "unit": "keys/month",
+            "operation_group": null
+          },
+          {
+            "dimension_id": "kms-requests",
+            "quantity": "50000",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (50000 requests/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-010"
+            ],
+            "missing_reason": null,
+            "metric": "api_requests",
+            "unit": "requests/month",
+            "operation_group": "symmetric"
+          }
+        ]
+      },
+      {
+        "resource_id": "app-logs",
+        "region": "us-east-1",
+        "service_type": "cloudwatch_logs",
+        "aws_service": "Amazon CloudWatch Logs",
+        "service_code": "AmazonCloudWatch",
+        "dimensions": [
+          {
+            "dimension_id": "logs-ingest",
+            "quantity": "5",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (5 GB/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-004"
+            ],
+            "missing_reason": null,
+            "metric": "log_ingestion",
+            "unit": "GB/month",
+            "log_class": "STANDARD"
+          },
+          {
+            "dimension_id": "logs-storage",
+            "quantity": "5",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (5 GB-month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-004"
+            ],
+            "missing_reason": null,
+            "metric": "archive_storage",
+            "unit": "GB-month",
+            "log_class": "STANDARD"
+          }
+        ]
+      },
+      {
+        "resource_id": "roles",
+        "region": "us-east-1",
+        "service_type": "iam",
+        "aws_service": "AWS IAM",
+        "service_code": "AWSIAM",
+        "dimensions": []
+      },
+      {
+        "resource_id": "edge-web",
+        "region": "us-east-1",
+        "service_type": "cloudfront",
+        "aws_service": "Amazon CloudFront",
+        "service_code": "AmazonCloudFront",
+        "dimensions": [
+          {
+            "dimension_id": "cdn-https-requests",
+            "quantity": "50000",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (50000 requests/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-001",
+              "REQ-002",
+              "REQ-003",
+              "REQ-004",
+              "REQ-011"
+            ],
+            "missing_reason": null,
+            "metric": "https-requests",
+            "unit": "requests/month",
+            "pricing_attributes": {
+              "edge_scope": "global",
+              "origin_region": "us-east-1"
+            }
+          },
+          {
+            "dimension_id": "cdn-viewer-egress",
+            "quantity": "5",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (5 GB/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-001",
+              "REQ-002",
+              "REQ-003",
+              "REQ-011"
+            ],
+            "missing_reason": null,
+            "metric": "viewer-data-transfer-out",
+            "unit": "GB/month",
+            "pricing_attributes": {
+              "edge_scope": "global",
+              "origin_region": "us-east-1"
+            }
+          }
+        ]
+      },
+      {
+        "resource_id": "integration-workflow",
+        "region": "us-east-1",
+        "service_type": "step_functions",
+        "aws_service": "AWS Step Functions",
+        "service_code": "AWSStepFunctions",
+        "dimensions": [
+          {
+            "dimension_id": "workflow-transitions",
+            "quantity": "1000",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (1000 transitions/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-006",
+              "REQ-007",
+              "REQ-008",
+              "REQ-009",
+              "REQ-013"
+            ],
+            "missing_reason": null,
+            "metric": "state-transitions",
+            "unit": "transitions/month",
+            "pricing_attributes": {
+              "workflow_type": "STANDARD"
+            }
+          },
+          {
+            "dimension_id": "workflow-log-ingestion",
+            "quantity": "5",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (5 GB/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-004",
+              "REQ-013"
+            ],
+            "missing_reason": null,
+            "metric": "log-ingestion",
+            "unit": "GB/month",
+            "pricing_attributes": {}
+          },
+          {
+            "dimension_id": "workflow-log-storage",
+            "quantity": "5",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (5 GB-month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-004",
+              "REQ-013"
+            ],
+            "missing_reason": null,
+            "metric": "log-storage",
+            "unit": "GB-month",
+            "pricing_attributes": {}
+          },
+          {
+            "dimension_id": "workflow-traces",
+            "quantity": "1000",
+            "period": "month",
+            "source": {
+              "source_type": "architecture",
+              "source_reference": "ADR-001",
+              "notes": "Cantidad mínima (1000 traces/month) asumida porque los insumos no la indican."
+            },
+            "requirement_ids": [
+              "REQ-004",
+              "REQ-013"
+            ],
+            "missing_reason": null,
+            "metric": "traces-recorded",
+            "unit": "traces/month",
+            "pricing_attributes": {}
+          }
+        ]
+      }
+    ]
+  },
+  "topology": {
+    "nodes": [
+      {
+        "resource_id": "assets",
+        "aws_resource_type": "AWS::S3::Bucket",
+        "title": "Artefactos web privados"
+      },
+      {
+        "resource_id": "identity",
+        "aws_resource_type": "AWS::Cognito::UserPool",
+        "title": "Acceso de corredores"
+      },
+      {
+        "resource_id": "runner-api",
+        "aws_resource_type": "AWS::ApiGatewayV2::Api",
+        "title": "API JWT con CORS pendiente"
+      },
+      {
+        "resource_id": "api-compute",
+        "aws_resource_type": "AWS::Lambda::Function",
+        "title": "Inscripción y pago REST"
+      },
+      {
+        "resource_id": "integration-workers",
+        "aws_resource_type": "AWS::Lambda::Function",
+        "title": "Pago Hacienda Nike y Gatorade"
+      },
+      {
+        "resource_id": "queues",
+        "aws_resource_type": "AWS::SQS::Queue",
+        "title": "Colas y mensajes fallidos"
+      },
+      {
+        "resource_id": "state-store",
+        "aws_resource_type": "AWS::DynamoDB::Table",
+        "title": "Estado Virginia y diarios Virginia y Ohio"
+      },
+      {
+        "resource_id": "keys",
+        "aws_resource_type": "AWS::KMS",
+        "title": "KMS Virginia y Ohio"
+      },
+      {
+        "resource_id": "app-logs",
+        "aws_resource_type": "AWS::Logs",
+        "title": "Registros de API y funciones"
+      },
+      {
+        "resource_id": "roles",
+        "aws_resource_type": "AWS::IAM::Role",
+        "title": "Roles de ejecución"
+      },
+      {
+        "resource_id": "edge-web",
+        "aws_resource_type": "AWS::CloudFront::Distribution",
+        "title": "Web pública para corredores"
+      },
+      {
+        "resource_id": "integration-workflow",
+        "aws_resource_type": "AWS::StepFunctions",
+        "title": "Orquestación de conectores"
+      }
+    ],
+    "relations": [
+      {
+        "relation_id": "REL-001",
+        "source": "edge-web",
+        "target": "assets",
+        "relation_type": "functional",
+        "label": "Sitio en español desde S3 privado"
+      },
+      {
+        "relation_id": "REL-002",
+        "source": "edge-web",
+        "target": "identity",
+        "relation_type": "functional",
+        "label": "Alta e inicio de sesión desde el navegador"
+      },
+      {
+        "relation_id": "REL-003",
+        "source": "identity",
+        "target": "runner-api",
+        "relation_type": "functional",
+        "label": "Acceso JWT desde navegador pendiente de CORS"
+      },
+      {
+        "relation_id": "REL-004",
+        "source": "runner-api",
+        "target": "api-compute",
+        "relation_type": "functional",
+        "label": "Inscripción e inicio de pago por HTTPS"
+      },
+      {
+        "relation_id": "REL-005",
+        "source": "api-compute",
+        "target": "state-store",
+        "relation_type": "functional",
+        "label": "Intenciones y registro previo a confirmar"
+      },
+      {
+        "relation_id": "REL-006",
+        "source": "integration-workflow",
+        "target": "integration-workers",
+        "relation_type": "functional",
+        "label": "Sondeo acotado y reintentos de conectores"
+      },
+      {
+        "relation_id": "REL-007",
+        "source": "queues",
+        "target": "integration-workers",
+        "relation_type": "functional",
+        "label": "Lotes y manejo de mensajes fallidos"
+      },
+      {
+        "relation_id": "REL-008",
+        "source": "integration-workers",
+        "target": "state-store",
+        "relation_type": "functional",
+        "label": "Registro de resultados de conectores"
+      },
+      {
+        "relation_id": "REL-009",
+        "source": "api-compute",
+        "target": "app-logs",
+        "relation_type": "functional",
+        "label": "Telemetría de solicitudes"
+      },
+      {
+        "relation_id": "REL-010",
+        "source": "integration-workers",
+        "target": "app-logs",
+        "relation_type": "functional",
+        "label": "Telemetría de conectores"
+      },
+      {
+        "relation_id": "REL-011",
+        "source": "keys",
+        "target": "assets",
+        "relation_type": "deployment_dependency",
+        "label": "Despliegue"
+      },
+      {
+        "relation_id": "REL-012",
+        "source": "identity",
+        "target": "runner-api",
+        "relation_type": "deployment_dependency",
+        "label": "Despliegue"
+      },
+      {
+        "relation_id": "REL-013",
+        "source": "api-compute",
+        "target": "runner-api",
+        "relation_type": "deployment_dependency",
+        "label": "Despliegue"
+      },
+      {
+        "relation_id": "REL-014",
+        "source": "keys",
+        "target": "runner-api",
+        "relation_type": "deployment_dependency",
+        "label": "Despliegue"
+      },
+      {
+        "relation_id": "REL-015",
+        "source": "roles",
+        "target": "api-compute",
+        "relation_type": "deployment_dependency",
+        "label": "Despliegue"
+      },
+      {
+        "relation_id": "REL-016",
+        "source": "app-logs",
+        "target": "api-compute",
+        "relation_type": "deployment_dependency",
+        "label": "Despliegue"
+      },
+      {
+        "relation_id": "REL-017",
+        "source": "state-store",
+        "target": "api-compute",
+        "relation_type": "deployment_dependency",
+        "label": "Despliegue"
+      },
+      {
+        "relation_id": "REL-018",
+        "source": "roles",
+        "target": "integration-workers",
+        "relation_type": "deployment_dependency",
+        "label": "Despliegue"
+      },
+      {
+        "relation_id": "REL-019",
+        "source": "app-logs",
+        "target": "integration-workers",
+        "relation_type": "deployment_dependency",
+        "label": "Despliegue"
+      },
+      {
+        "relation_id": "REL-020",
+        "source": "queues",
+        "target": "integration-workers",
+        "relation_type": "deployment_dependency",
+        "label": "Despliegue"
+      },
+      {
+        "relation_id": "REL-021",
+        "source": "keys",
+        "target": "queues",
+        "relation_type": "deployment_dependency",
+        "label": "Despliegue"
+      },
+      {
+        "relation_id": "REL-022",
+        "source": "keys",
+        "target": "state-store",
+        "relation_type": "deployment_dependency",
+        "label": "Despliegue"
+      },
+      {
+        "relation_id": "REL-023",
+        "source": "keys",
+        "target": "app-logs",
+        "relation_type": "deployment_dependency",
+        "label": "Despliegue"
+      },
+      {
+        "relation_id": "REL-024",
+        "source": "queues",
+        "target": "roles",
+        "relation_type": "deployment_dependency",
+        "label": "Despliegue"
+      },
+      {
+        "relation_id": "REL-025",
+        "source": "state-store",
+        "target": "roles",
+        "relation_type": "deployment_dependency",
+        "label": "Despliegue"
+      },
+      {
+        "relation_id": "REL-026",
+        "source": "app-logs",
+        "target": "roles",
+        "relation_type": "deployment_dependency",
+        "label": "Despliegue"
+      },
+      {
+        "relation_id": "REL-027",
+        "source": "keys",
+        "target": "roles",
+        "relation_type": "deployment_dependency",
+        "label": "Despliegue"
+      },
+      {
+        "relation_id": "REL-028",
+        "source": "assets",
+        "target": "edge-web",
+        "relation_type": "deployment_dependency",
+        "label": "Despliegue"
+      },
+      {
+        "relation_id": "REL-029",
+        "source": "integration-workers",
+        "target": "integration-workflow",
+        "relation_type": "deployment_dependency",
+        "label": "Despliegue"
+      }
+    ]
+  },
+  "diagram_mermaid": "flowchart LR\n  api_compute[\"Inscripción y pago REST\"]\n  app_logs[\"Registros de API y funciones\"]\n  assets[\"Artefactos web privados\"]\n  edge_web[\"Web pública para corredores\"]\n  identity[\"Acceso de corredores\"]\n  integration_workers[\"Pago Hacienda Nike y Gatorade\"]\n  integration_workflow[\"Orquestación de conectores\"]\n  keys[\"KMS Virginia y Ohio\"]\n  queues[\"Colas y mensajes fallidos\"]\n  roles[\"Roles de ejecución\"]\n  runner_api[\"API JWT con CORS pendiente\"]\n  state_store[\"Estado Virginia y diarios Virginia y Ohio\"]\n  edge_web -->|\"Sitio en español desde S3 privado\"| assets\n  edge_web -->|\"Alta e inicio de sesión desde el navegador\"| identity\n  identity -->|\"Acceso JWT desde navegador pendiente de CORS\"| runner_api\n  runner_api -->|\"Inscripción e inicio de pago por HTTPS\"| api_compute\n  api_compute -->|\"Intenciones y registro previo a confirmar\"| state_store\n  integration_workflow -->|\"Sondeo acotado y reintentos de conectores\"| integration_workers\n  queues -->|\"Lotes y manejo de mensajes fallidos\"| integration_workers\n  integration_workers -->|\"Registro de resultados de conectores\"| state_store\n  api_compute -->|\"Telemetría de solicitudes\"| app_logs\n  integration_workers -->|\"Telemetría de conectores\"| app_logs\n  keys -.->|\"Despliegue\"| assets\n  identity -.->|\"Despliegue\"| runner_api\n  api_compute -.->|\"Despliegue\"| runner_api\n  keys -.->|\"Despliegue\"| runner_api\n  roles -.->|\"Despliegue\"| api_compute\n  app_logs -.->|\"Despliegue\"| api_compute\n  state_store -.->|\"Despliegue\"| api_compute\n  roles -.->|\"Despliegue\"| integration_workers\n  app_logs -.->|\"Despliegue\"| integration_workers\n  queues -.->|\"Despliegue\"| integration_workers\n  keys -.->|\"Despliegue\"| queues\n  keys -.->|\"Despliegue\"| state_store\n  keys -.->|\"Despliegue\"| app_logs\n  queues -.->|\"Despliegue\"| roles\n  state_store -.->|\"Despliegue\"| roles\n  app_logs -.->|\"Despliegue\"| roles\n  keys -.->|\"Despliegue\"| roles\n  assets -.->|\"Despliegue\"| edge_web\n  integration_workers -.->|\"Despliegue\"| integration_workflow\n",
+  "risks": [
+    "REQ-001, REQ-004, REQ-010–011 y REQ-013. El origen privado y la distribución están respaldados. El lanzamiento requiere WAF y logging legacy externos. El API carece de CORS y el navegador no puede usar el JWT contra el API regional desde la web pública hasta resolver el preflight.",
+    "REQ-001 y REQ-004–009. La falta de lectura, actualización y publicación con IAM limita la consulta durante fallas, la confirmación, el control de duplicados y el encolado de los cuatro conectores.",
+    "REQ-004, REQ-006 y REQ-013. La ausencia de contrato de webhook autenticado y credenciales autorizadas puede demorar confirmaciones y comprometer el 99 % de conciliación y la prueba de pagos.",
+    "REQ-006–009, REQ-011 y REQ-013. Sin agenda automática e inicio y reproceso controlados, el procesamiento asistido puede incumplir plazos fiscales y de recuperación. La composición Step Functions, Lambda ZIP y SQS mediante SDK requiere pruebas de lote, fallos e idempotencia.",
+    "REQ-008–010, REQ-013 y REQ-017. Sin VPN y acuerdos de redes locales no se acredita entrega de Nike ni la réplica de Gatorade en cinco minutos. El consentimiento pendiente puede impedir el intercambio.",
+    "REQ-004–005, REQ-010 y REQ-013. Una falla de Ohio puede suspender confirmaciones. El diario dual no acredita continuidad regional, RTO 60 min, RPO 5 min ni pérdida cero para efectos de terceros sin reconciliación.",
+    "REQ-003–004, REQ-012–014 y REQ-016. Faltan alarmas y pruebas para p95 y disponibilidad, cobertura de avisos de presupuesto y escalamiento pactado.",
+    "REQ-010–011, REQ-013, REQ-015 y REQ-017. Sin lectura autorizada y exportación verificada, la eliminación segura oportuna y el cierre pueden quedar bloqueados.",
+    "REQ-002, REQ-005, REQ-010–012 y REQ-016. Las cantidades desconocidas y el alcance económico regional de Ohio pendiente impiden verificar el tope. Separar alistamiento, operación y reutilización evita imputar consumo dos veces."
+  ],
+  "open_questions": [
+    "REQ-001, REQ-004, REQ-010, REQ-011 y REQ-013. ¿Quién aporta el ARN del WAFv2 de ámbito CLOUDFRONT y el bucket de logs legacy separado, con ACL habilitadas? S3 default privado con BucketOwnerEnforced se mantiene como origen. Confirmar URLs y probar SRP y recuperación en ambos ambientes. ¿Qué baseline habilita CORS con preflight sin autorización y permite el header Authorization del navegador? El HTTP API jwt aplica JWT a todas sus rutas y no configura CORS. CloudFront solo sirve S3 con GET y HEAD. Un flujo OAuth alojado requeriría dominio.",
+    "REQ-001 y REQ-004–009. ¿Qué perfil habilita lectura y actualización de estado por titular, publicación a SQS y permisos acotados para conciliación y reproceso? El IAM de catálogo permite escribir con PutItem y consumir la cola asignada. Quedan pendientes consulta, entrega de comprobantes, estado independiente del proveedor, idempotencia completa y producción automática de mensajes.",
+    "REQ-004, REQ-006 y REQ-013. ¿Qué autenticación, verificación anti-replay y operación de conciliación autoriza el proveedor de pagos? Confirmar si el webhook puede usar SigV4 entre sistemas o un JWT compatible. Acordar plazos y deduplicación de webhooks, cobros y conciliación del 99 % con datos ficticios. Confirmar origen y rotación de credenciales.",
+    "REQ-006–009, REQ-011 y REQ-013. ¿Qué activación autorizada asegura conciliación, reporte diario de Hacienda y entrega de pendientes a tiempo? La orquestación Standard permite sondeo y reintentos acotados con inicio asistido. Confirmar programación, autorización de StartExecution del operador, plazos fiscales y manejo de fallos desde el SDK en el entorno de pruebas.",
+    "REQ-008–010, REQ-013 y REQ-017. ¿Qué baseline habilita VPN de AWS hasta cada red local? Acordar rutas, direccionamiento, credenciales y TLS con ambos dueños. Confirmar filtro exacto de SQL Server, aviso y consentimiento de Gatorade, conciliación e idempotencia. Validar el plazo de cinco minutos de la réplica cuando haya conectividad.",
+    "REQ-004, REQ-005, REQ-010 y REQ-013. ¿Cómo se recuperan identidad, web, API, datos no críticos y conectores en Ohio dentro del RTO y RPO? Acordar procedimientos, permisos de lectura del diario, activación regional, reconciliación tras efectos externos y protocolo para comprobar pérdida cero. El diario independiente permite registrar antes de confirmar en la región principal.",
+    "REQ-003, REQ-004, REQ-012–014 y REQ-016. ¿Qué recurso baseline cubre alarmas de disponibilidad, p95, alertas automatizadas de presupuesto y escalamiento? Acordar prueba 1.800 durante dos horas, métricas propias y externas, soporte crítico, ventanas especiales y evidencia de cumplimiento de ambos avisos presupuestarios. CloudWatch Logs aporta evidencia parcial.",
+    "REQ-010–011, REQ-013, REQ-015 y REQ-017. ¿Qué mecanismo autorizado permite leer y exportar datos a Nike y verificar integridad, entrega, fecha de eliminación de todas las copias y baja de los recursos al cierre? Acordar evidencias de seguridad y reutilización de los procedimientos.",
+    "REQ-002, REQ-005, REQ-010–012 y REQ-016. ¿Qué mediciones de ambos ambientes y períodos permiten derivar dimensiones de uso, incluidos bytes por respuesta, MAU, caché, integraciones y el alistamiento? El contrato 1.1 exige us-east-1 en los pricing_inputs. FinOps debe incorporar por separado una clave regional de Ohio por mes y medir sus solicitudes KMS, escrituras y lecturas del diario, almacenamiento, PITR y transferencia. Verificar el origen facturable."
+  ]
+}
