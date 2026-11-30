@@ -1,0 +1,71 @@
+schema_version: '1.0'
+region: us-east-1
+environment: prod
+resources:
+- resource_id: api-compute
+  aws_service: AWS Lambda
+  aws_resource_type: AWS::Lambda::Function
+  dependencies:
+  - app-logs
+  - roles
+  - state-store
+- resource_id: app-logs
+  aws_service: Amazon CloudWatch Logs
+  aws_resource_type: AWS::Logs
+  dependencies:
+  - keys
+- resource_id: assets
+  aws_service: Amazon S3
+  aws_resource_type: AWS::S3::Bucket
+  dependencies:
+  - keys
+- resource_id: edge-web
+  aws_service: Amazon CloudFront
+  aws_resource_type: AWS::CloudFront::Distribution
+  dependencies:
+  - assets
+- resource_id: identity
+  aws_service: Amazon Cognito
+  aws_resource_type: AWS::Cognito::UserPool
+  dependencies: []
+- resource_id: integration-workers
+  aws_service: AWS Lambda
+  aws_resource_type: AWS::Lambda::Function
+  dependencies:
+  - app-logs
+  - queues
+  - roles
+- resource_id: integration-workflow
+  aws_service: AWS Step Functions
+  aws_resource_type: AWS::StepFunctions
+  dependencies:
+  - integration-workers
+- resource_id: keys
+  aws_service: AWS KMS
+  aws_resource_type: AWS::KMS
+  dependencies: []
+- resource_id: queues
+  aws_service: Amazon SQS
+  aws_resource_type: AWS::SQS::Queue
+  dependencies:
+  - keys
+- resource_id: roles
+  aws_service: AWS IAM
+  aws_resource_type: AWS::IAM::Role
+  dependencies:
+  - app-logs
+  - keys
+  - queues
+  - state-store
+- resource_id: runner-api
+  aws_service: Amazon API Gateway
+  aws_resource_type: AWS::ApiGatewayV2::Api
+  dependencies:
+  - api-compute
+  - identity
+  - keys
+- resource_id: state-store
+  aws_service: Amazon DynamoDB
+  aws_resource_type: AWS::DynamoDB::Table
+  dependencies:
+  - keys

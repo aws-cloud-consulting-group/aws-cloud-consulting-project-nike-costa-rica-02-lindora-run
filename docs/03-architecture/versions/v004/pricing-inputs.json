@@ -1,0 +1,667 @@
+{
+  "budget": {
+    "status": "known",
+    "amount": "3000.00",
+    "currency": "USD",
+    "period": "month",
+    "source": {
+      "source_type": "client",
+      "source_reference": "Handoff del agente 2, budget. docs/01-discovery/ficha-proyecto.pdf y REQ-012",
+      "notes": "Tope aprobado de USD 3.000 por mes por dos meses, USD 6.000 en total. Alertas al 75 % y 90 %, USD 2.250 y USD 2.700 respectivamente. P1 18-ene a 17-feb y P2 18-feb a 17-mar de 2027 como ventanas de campaña de referencia. El alistamiento previo corresponde a infraestructura inicial y el soporte se asigna por separado."
+    }
+  },
+  "contract_version": "1.1",
+  "pricing_inputs": [
+    {
+      "resource_id": "assets",
+      "region": "us-east-1",
+      "service_type": "s3",
+      "aws_service": "Amazon S3",
+      "service_code": "AmazonS3",
+      "dimensions": [
+        {
+          "dimension_id": "s3-standard-storage",
+          "quantity": "5",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (5 GB-month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-001",
+            "REQ-011"
+          ],
+          "missing_reason": null,
+          "metric": "storage",
+          "unit": "GB-month",
+          "storage_class": "STANDARD",
+          "operation": null,
+          "destination": null
+        },
+        {
+          "dimension_id": "s3-write",
+          "quantity": "50000",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (50000 requests/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-011"
+          ],
+          "missing_reason": null,
+          "metric": "requests",
+          "unit": "requests/month",
+          "storage_class": null,
+          "operation": "PUT",
+          "destination": null
+        },
+        {
+          "dimension_id": "s3-read",
+          "quantity": "50000",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (50000 requests/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-011"
+          ],
+          "missing_reason": null,
+          "metric": "requests",
+          "unit": "requests/month",
+          "storage_class": null,
+          "operation": "GET",
+          "destination": null
+        },
+        {
+          "dimension_id": "s3-egress",
+          "quantity": "5",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (5 GB/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-011"
+          ],
+          "missing_reason": null,
+          "metric": "data_transfer_out",
+          "unit": "GB/month",
+          "storage_class": null,
+          "operation": null,
+          "destination": "internet"
+        }
+      ]
+    },
+    {
+      "resource_id": "identity",
+      "region": "us-east-1",
+      "service_type": "cognito",
+      "aws_service": "Amazon Cognito",
+      "service_code": "AmazonCognito",
+      "dimensions": [
+        {
+          "dimension_id": "cognito-mau",
+          "quantity": "1000",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (1000 MAU/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-001",
+            "REQ-002"
+          ],
+          "missing_reason": null,
+          "metric": "monthly-active-users",
+          "unit": "MAU/month",
+          "pricing_attributes": {}
+        },
+        {
+          "dimension_id": "cognito-verification-email",
+          "quantity": "1000",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (1000 messages/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-001",
+            "REQ-010"
+          ],
+          "missing_reason": null,
+          "metric": "verification-email",
+          "unit": "messages/month",
+          "pricing_attributes": {}
+        }
+      ]
+    },
+    {
+      "resource_id": "runner-api",
+      "region": "us-east-1",
+      "service_type": "api_gateway",
+      "aws_service": "Amazon API Gateway",
+      "service_code": "AmazonApiGateway",
+      "api_type": "HTTP",
+      "dimensions": [
+        {
+          "dimension_id": "http-api-requests",
+          "quantity": "50000",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (50000 requests/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-002",
+            "REQ-003"
+          ],
+          "missing_reason": null,
+          "metric": "api_requests",
+          "unit": "requests/month",
+          "destination": null
+        },
+        {
+          "dimension_id": "internet-egress",
+          "quantity": "5",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (5 GB/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-002",
+            "REQ-010"
+          ],
+          "missing_reason": null,
+          "metric": "data_transfer_out",
+          "unit": "GB/month",
+          "destination": "internet"
+        }
+      ]
+    },
+    {
+      "resource_id": "api-compute",
+      "region": "us-east-1",
+      "service_type": "lambda",
+      "aws_service": "AWS Lambda",
+      "service_code": "AWSLambda",
+      "dimensions": [
+        {
+          "dimension_id": "lambda-requests",
+          "quantity": "50000",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (50000 requests/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-006"
+          ],
+          "missing_reason": null,
+          "metric": "invocations",
+          "unit": "requests/month",
+          "memory_mb": null,
+          "architecture": null
+        },
+        {
+          "dimension_id": "lambda-x86-compute",
+          "quantity": "5000000",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (5000000 milliseconds/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-003"
+          ],
+          "missing_reason": null,
+          "metric": "compute_duration",
+          "unit": "milliseconds/month",
+          "memory_mb": 512,
+          "architecture": "x86_64"
+        }
+      ]
+    },
+    {
+      "resource_id": "integration-workers",
+      "region": "us-east-1",
+      "service_type": "lambda",
+      "aws_service": "AWS Lambda",
+      "service_code": "AWSLambda",
+      "dimensions": [
+        {
+          "dimension_id": "lambda-requests",
+          "quantity": "50000",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (50000 requests/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-006"
+          ],
+          "missing_reason": null,
+          "metric": "invocations",
+          "unit": "requests/month",
+          "memory_mb": null,
+          "architecture": null
+        },
+        {
+          "dimension_id": "lambda-x86-compute",
+          "quantity": "5000000",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (5000000 milliseconds/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-003"
+          ],
+          "missing_reason": null,
+          "metric": "compute_duration",
+          "unit": "milliseconds/month",
+          "memory_mb": 512,
+          "architecture": "x86_64"
+        }
+      ]
+    },
+    {
+      "resource_id": "queues",
+      "region": "us-east-1",
+      "service_type": "sqs",
+      "aws_service": "Amazon SQS",
+      "service_code": "AWSQueueService",
+      "dimensions": [
+        {
+          "dimension_id": "sqs-standard-requests",
+          "quantity": "50000",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (50000 requests/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-009"
+          ],
+          "missing_reason": null,
+          "metric": "standard-requests",
+          "unit": "requests/month",
+          "pricing_attributes": {
+            "queue_type": "Standard"
+          }
+        }
+      ]
+    },
+    {
+      "resource_id": "state-store",
+      "region": "us-east-1",
+      "service_type": "dynamodb",
+      "aws_service": "Amazon DynamoDB",
+      "service_code": "AmazonDynamoDB",
+      "billing_mode": "PAY_PER_REQUEST",
+      "dimensions": [
+        {
+          "dimension_id": "ddb-write",
+          "quantity": "50000",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (50000 operations/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-005"
+          ],
+          "missing_reason": null,
+          "metric": "write_requests",
+          "unit": "operations/month",
+          "average_item_size_kb": "1",
+          "read_consistency": null,
+          "table_class": null,
+          "destination": null
+        },
+        {
+          "dimension_id": "ddb-storage",
+          "quantity": "5",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (5 GB-month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-005",
+            "REQ-010"
+          ],
+          "missing_reason": null,
+          "metric": "table_storage",
+          "unit": "GB-month",
+          "average_item_size_kb": null,
+          "read_consistency": null,
+          "table_class": "STANDARD",
+          "destination": null
+        },
+        {
+          "dimension_id": "ddb-pitr",
+          "quantity": "5",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (5 GB-month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-005"
+          ],
+          "missing_reason": null,
+          "metric": "pitr_storage",
+          "unit": "GB-month",
+          "average_item_size_kb": null,
+          "read_consistency": null,
+          "table_class": null,
+          "destination": null
+        },
+        {
+          "dimension_id": "ddb-read",
+          "quantity": "50000",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (50000 operations/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-001",
+            "REQ-005"
+          ],
+          "missing_reason": null,
+          "metric": "read_requests",
+          "unit": "operations/month",
+          "average_item_size_kb": "1",
+          "read_consistency": "strong",
+          "table_class": null,
+          "destination": null
+        },
+        {
+          "dimension_id": "interregion-transfer",
+          "quantity": "5",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (5 GB/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-005",
+            "REQ-010"
+          ],
+          "missing_reason": null,
+          "metric": "data_transfer_out",
+          "unit": "GB/month",
+          "average_item_size_kb": null,
+          "read_consistency": null,
+          "table_class": null,
+          "destination": "cross_region"
+        }
+      ]
+    },
+    {
+      "resource_id": "keys",
+      "region": "us-east-1",
+      "service_type": "kms",
+      "aws_service": "AWS KMS",
+      "service_code": "awskms",
+      "dimensions": [
+        {
+          "dimension_id": "kms-keys",
+          "quantity": "2",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-005",
+            "notes": "P1 y P2 Virginia: una clave de producción y una de pruebas, contadas una vez al mes. Previo al lanzamiento: una clave por cada ambiente activo. La clave de Ohio se consigna por separado."
+          },
+          "requirement_ids": [
+            "REQ-010"
+          ],
+          "missing_reason": null,
+          "metric": "customer_managed_keys",
+          "unit": "keys/month",
+          "operation_group": null
+        },
+        {
+          "dimension_id": "kms-requests",
+          "quantity": "50000",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (50000 requests/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-010"
+          ],
+          "missing_reason": null,
+          "metric": "api_requests",
+          "unit": "requests/month",
+          "operation_group": "symmetric"
+        }
+      ]
+    },
+    {
+      "resource_id": "app-logs",
+      "region": "us-east-1",
+      "service_type": "cloudwatch_logs",
+      "aws_service": "Amazon CloudWatch Logs",
+      "service_code": "AmazonCloudWatch",
+      "dimensions": [
+        {
+          "dimension_id": "logs-ingest",
+          "quantity": "5",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (5 GB/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-004"
+          ],
+          "missing_reason": null,
+          "metric": "log_ingestion",
+          "unit": "GB/month",
+          "log_class": "STANDARD"
+        },
+        {
+          "dimension_id": "logs-storage",
+          "quantity": "5",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (5 GB-month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-004"
+          ],
+          "missing_reason": null,
+          "metric": "archive_storage",
+          "unit": "GB-month",
+          "log_class": "STANDARD"
+        }
+      ]
+    },
+    {
+      "resource_id": "roles",
+      "region": "us-east-1",
+      "service_type": "iam",
+      "aws_service": "AWS IAM",
+      "service_code": "AWSIAM",
+      "dimensions": []
+    },
+    {
+      "resource_id": "edge-web",
+      "region": "us-east-1",
+      "service_type": "cloudfront",
+      "aws_service": "Amazon CloudFront",
+      "service_code": "AmazonCloudFront",
+      "dimensions": [
+        {
+          "dimension_id": "cdn-https-requests",
+          "quantity": "50000",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (50000 requests/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-011"
+          ],
+          "missing_reason": null,
+          "metric": "https-requests",
+          "unit": "requests/month",
+          "pricing_attributes": {
+            "edge_scope": "global",
+            "origin_region": "us-east-1"
+          }
+        },
+        {
+          "dimension_id": "cdn-viewer-egress",
+          "quantity": "5",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (5 GB/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-003",
+            "REQ-011"
+          ],
+          "missing_reason": null,
+          "metric": "viewer-data-transfer-out",
+          "unit": "GB/month",
+          "pricing_attributes": {
+            "edge_scope": "global",
+            "origin_region": "us-east-1"
+          }
+        }
+      ]
+    },
+    {
+      "resource_id": "integration-workflow",
+      "region": "us-east-1",
+      "service_type": "step_functions",
+      "aws_service": "AWS Step Functions",
+      "service_code": "AWSStepFunctions",
+      "dimensions": [
+        {
+          "dimension_id": "workflow-transitions",
+          "quantity": "1000",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (1000 transitions/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-009",
+            "REQ-013"
+          ],
+          "missing_reason": null,
+          "metric": "state-transitions",
+          "unit": "transitions/month",
+          "pricing_attributes": {
+            "workflow_type": "STANDARD"
+          }
+        },
+        {
+          "dimension_id": "workflow-log-ingestion",
+          "quantity": "5",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (5 GB/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-004",
+            "REQ-013"
+          ],
+          "missing_reason": null,
+          "metric": "log-ingestion",
+          "unit": "GB/month",
+          "pricing_attributes": {}
+        },
+        {
+          "dimension_id": "workflow-log-storage",
+          "quantity": "5",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (5 GB-month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-004",
+            "REQ-013"
+          ],
+          "missing_reason": null,
+          "metric": "log-storage",
+          "unit": "GB-month",
+          "pricing_attributes": {}
+        },
+        {
+          "dimension_id": "workflow-traces",
+          "quantity": "1000",
+          "period": "month",
+          "source": {
+            "source_type": "architecture",
+            "source_reference": "ADR-001",
+            "notes": "Cantidad mínima (1000 traces/month) asumida porque los insumos no la indican."
+          },
+          "requirement_ids": [
+            "REQ-004",
+            "REQ-013"
+          ],
+          "missing_reason": null,
+          "metric": "traces-recorded",
+          "unit": "traces/month",
+          "pricing_attributes": {}
+        }
+      ]
+    }
+  ]
+}

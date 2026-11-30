@@ -1,0 +1,50 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ConsumeAssignedQueue",
+      "Effect": "Allow",
+      "Action": [
+        "sqs:DeleteMessage",
+        "sqs:GetQueueAttributes",
+        "sqs:ReceiveMessage"
+      ],
+      "Resource": [
+        "arn:aws:sqs:us-east-1:${AccountId}:lindora-prod-payment"
+      ]
+    },
+    {
+      "Sid": "WriteLogStreams",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": [
+        "arn:aws:logs:us-east-1:${AccountId}:log-group:/aws/lambda/lindora-prod-api:log-stream:*"
+      ]
+    },
+    {
+      "Sid": "WriteRegistration",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:PutItem"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:${AccountId}:table/lindora-prod-journal",
+        "arn:aws:dynamodb:us-east-1:${AccountId}:table/lindora-prod-state",
+        "arn:aws:dynamodb:us-east-2:${AccountId}:table/lindora-dr-journal"
+      ]
+    },
+    {
+      "Sid": "DecryptAssignedKey",
+      "Effect": "Allow",
+      "Action": [
+        "kms:Decrypt"
+      ],
+      "Resource": [
+        "arn:aws:kms:us-east-1:${AccountId}:key/${ProdKeyId}"
+      ]
+    }
+  ]
+}
